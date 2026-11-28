@@ -19,6 +19,7 @@ Emonad is built by and for the community. The brand voice is dark, self-aware, s
 - [Emo Arcade](https://emonad.lol/arcade.html): Six free games starring Emonad, in the browser and made for phones, each with its own trailer: Emo Skate (a rhythm skater), Emo Fall (a fall down a well), Emo Night (a night with the dead), Number Go Up (a climb to the moon), Number Go Down (a fall to rock bottom) and Emo Pinball (one table, three balls, the whole day). Plus the Emonad Pixel Pack: Emonad as free pixel sprites for your own game.
 
 - [Emo AI Studio](https://ai.emonad.lol/): Emonad's AI image and video studio. Load the Emonad brand kit (character references, logos, palette, prompts) and generate on-brand images and video on every frontier model, including MiniMax H3 video with native audio. No account and no subscription: pay per generation from a wallet (MON or USDC on Monad) or with imgnAI credits. Powered by imgnAI, Emonad's official AI partner.
+- [Monad Wing](https://monad.emonad.lol/): a piece of The Emoverse you can walk through in the browser (PC and phone, no download): the Monad store, the Category Labs lab with interactive explainers of how Monad works, a mission-control back hall with live mainnet data (blocks, validators, $EMO and MON markets read from the chain) and the Validator Plaza, where every active validator stands as a monolith round a live globe.
 
 ## Token
 

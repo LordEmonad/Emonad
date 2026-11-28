@@ -784,6 +784,17 @@
     .game-card-studio:hover .game-art-trio:nth-child(2) { margin-left: -16px; transform: translateY(-8px) rotate(0deg) scale(1.05); }
     .game-card-studio:hover .game-art-trio:nth-child(3) { margin-left: -16px; transform: rotate(11deg) scale(1.05); }
     @media (max-width: 420px) { .game-card-studio .game-art-trio:nth-child(n+2) { margin-left: -19px; } }
+    /* Monad Wing card (monad.emonad.lol): the studio fan, in Monad purple */
+    .game-card-wing .game-art-trio img { image-rendering: auto; }
+    .game-card-wing .game-art-trio { box-shadow: inset 0 0 0 1px rgba(255,255,255,0.14), 0 0 0 2px rgba(10, 8, 16, 0.9), 0 0 20px rgba(131, 110, 249, 0.45); }
+    [data-theme="light"] .game-card-wing .game-art-trio { box-shadow: inset 0 0 0 1px rgba(0,0,0,0.06), 0 0 0 2px rgba(255,255,255,0.95), 0 0 20px rgba(131, 110, 249, 0.28); }
+    .game-card-wing .game-art-trio:nth-child(1) { transform: rotate(-8deg); }
+    .game-card-wing .game-art-trio:nth-child(2) { margin-left: -24px; z-index: 1; transform: translateY(-5px) rotate(0deg); }
+    .game-card-wing .game-art-trio:nth-child(3) { margin-left: -24px; z-index: 2; transform: rotate(8deg); }
+    .game-card-wing:hover .game-art-trio:nth-child(1) { transform: rotate(-11deg) scale(1.05); }
+    .game-card-wing:hover .game-art-trio:nth-child(2) { margin-left: -16px; transform: translateY(-8px) rotate(0deg) scale(1.05); }
+    .game-card-wing:hover .game-art-trio:nth-child(3) { margin-left: -16px; transform: rotate(11deg) scale(1.05); }
+    @media (max-width: 420px) { .game-card-wing .game-art-trio:nth-child(n+2) { margin-left: -19px; } }
     @media (max-width: 350px) { .game-card-studio .game-new { display: none; } .game-card-studio .game-text { padding-right: 0; } }
     @media (prefers-reduced-motion: reduce) {
       .game-card-studio:hover .game-art-trio { margin-left: -24px; transform: none; }
@@ -1827,6 +1838,20 @@
         <span class="game-go">Open the studio <span aria-hidden="true">&rarr;</span></span>
         <span class="game-new">NEW</span>
       </a>
+      <a href="https://monad.emonad.lol/" target="_blank" rel="noopener noreferrer" class="game-card featured game-card-wing">
+        <span class="game-trio">
+          <span class="game-art game-art-trio"><img src="img/wing-store.webp" alt="" width="144" height="144" loading="lazy"></span>
+          <span class="game-art game-art-trio"><img src="img/wing-lab.webp" alt="" width="144" height="144" loading="lazy"></span>
+          <span class="game-art game-art-trio"><img src="img/wing-plaza.webp" alt="" width="144" height="144" loading="lazy"></span>
+        </span>
+        <span class="game-text">
+          <span class="game-name">Monad Wing <span class="game-ext" aria-hidden="true">&#8599;</span></span>
+          <span class="game-sub">Walk through Monad in your browser</span>
+          <span class="game-note">from <b>The Emoverse</b> &middot; live mainnet data &middot; PC &amp; phone</span>
+        </span>
+        <span class="game-go">Walk in <span aria-hidden="true">&rarr;</span></span>
+        <span class="game-new">NEW</span>
+      </a>
       <a href="https://emogotchi.emonad.lol/adopt/" target="_blank" rel="noopener noreferrer" class="game-card featured">
         <span class="game-duo">
           <span class="game-art game-art-pet game-art-cat"><img src="img/emonadgotchi.webp" alt="" width="320" height="320" loading="lazy"></span>
@@ -1888,6 +1913,7 @@
         <div class="section-label">Explore</div>
         <div class="button-grid">
           <a href="https://ai.emonad.lol" target="_blank" rel="noopener noreferrer" class="btn btn-outline">AI Studio</a>
+          <a href="https://monad.emonad.lol/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Monad Wing</a>
           <a href="memes.html" class="btn btn-outline">Memes</a>
           <a href="meme-maker.html" class="btn btn-outline">Meme Maker</a>
           <a href="gifs.html" class="btn btn-outline">GIFs</a>
