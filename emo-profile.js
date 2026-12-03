@@ -1138,7 +1138,7 @@ function openModal() {
         <div class="ref-link" title="https://i.emonad.lol/${escapeHtml(handle)}">https://i.emonad.lol/<em>${escapeHtml(handle)}</em></div>
         <button class="ref-btn" data-action="ref-copy" type="button">Copy</button>
         <a class="ref-btn primary" data-action="ref-share"
-           href="https://twitter.com/intent/tweet?text=${encodeURIComponent('come earn XP with me on @EmonadCoin\nsign up = +50 XP free 👇')}&url=${encodeURIComponent('https://i.emonad.lol/' + handle)}"
+           href="https://twitter.com/intent/tweet?text=${encodeURIComponent('come earn XP with me on @emonadmeme\nsign up = +50 XP free 👇')}&url=${encodeURIComponent('https://i.emonad.lol/' + handle)}"
            target="_blank" rel="noopener">Share on X</a>
       </div>
       <div class="ref-stats loading" id="emo-modal-ref-stats">…</div>

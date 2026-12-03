@@ -2,7 +2,7 @@
 
 > Emonad ($EMO) is a community memecoin on Monad — the emo memecoin of the Monad ecosystem. The site hosts the token landing page, an interactive Emo Tarot reading with all 22 Major Arcana, a community meme gallery + meme maker, browser games (Emo Crush, Flap Emonad, the Emo Arcade) and links to Emo AI Studio, the community's on-brand AI image and video studio.
 
-Emonad is built by and for the community. The brand voice is dark, self-aware, slightly mall-emo. Token ticker is $EMO. Chain is Monad. Official accounts: @EmonadCoin on X, t.me/emonadcoin on Telegram, listed on CoinGecko as "emonad".
+Emonad is built by and for the community. The brand voice is dark, self-aware, slightly mall-emo. Token ticker is $EMO. Chain is Monad. Official accounts: @emonadmeme on X, Instagram and TikTok, t.me/emonadcoin on Telegram, listed on CoinGecko as "emonad".
 
 ## Pages
 
@@ -27,7 +27,9 @@ Emonad is built by and for the community. The brand voice is dark, self-aware, s
 - **Ticker:** $EMO
 - **Chain:** Monad
 - **CoinGecko:** https://www.coingecko.com/en/coins/emonad
-- **X:** https://x.com/EmonadCoin
+- **X:** https://x.com/emonadmeme
+- **Instagram:** https://www.instagram.com/emonadmeme/
+- **TikTok:** https://www.tiktok.com/@emonadmeme
 - **Telegram:** https://t.me/emonadcoin
 
 ## Optional

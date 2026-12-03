@@ -276,7 +276,7 @@ async function renderLandingHtml(handle, env) {
 
 <!-- Twitter Card -->
 <meta name="twitter:card"        content="summary_large_image">
-<meta name="twitter:site"        content="@EmonadCoin">
+<meta name="twitter:site"        content="@emonadmeme">
 <meta name="twitter:creator"     content="@${escapeHtml(xHandle)}">
 <meta name="twitter:title"       content="${escapeHtml(title)}">
 <meta name="twitter:description" content="${escapeHtml(desc)}">

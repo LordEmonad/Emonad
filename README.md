@@ -21,5 +21,7 @@ The $EMO / Emonad memecoin site. Lives at [emonad.lol](https://emonad.lol).
 
 ## Community
 
-- [X / Twitter](https://twitter.com/EmonadCoin)
+- [X / Twitter](https://x.com/emonadmeme)
+- [Instagram](https://www.instagram.com/emonadmeme/)
+- [TikTok](https://www.tiktok.com/@emonadmeme)
 - [Telegram](https://t.me/emonadcoin)

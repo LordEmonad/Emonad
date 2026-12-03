@@ -382,7 +382,7 @@ function renderMe() {
 
   const profileUrl = 'https://emonad.lol/profile.html?handle=' + encodeURIComponent(handle);
   document.getElementById('meProfile').href = handle ? 'profile.html?handle=' + encodeURIComponent(handle) : '#';
-  const text = `I'm #${rank} of ${state.ranked.length} on the @EmonadCoin leaderboard · ${li.maxed ? 'MAX LEVEL' : 'Lv ' + li.level} · ${fmtFull(li.xp)} XP\n\n${profileUrl}`;
+  const text = `I'm #${rank} of ${state.ranked.length} on the @emonadmeme leaderboard · ${li.maxed ? 'MAX LEVEL' : 'Lv ' + li.level} · ${fmtFull(li.xp)} XP\n\n${profileUrl}`;
   document.getElementById('meShare').href = 'https://x.com/intent/post?text=' + encodeURIComponent(text);
 }
 

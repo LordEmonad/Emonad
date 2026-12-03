@@ -10,7 +10,9 @@ Ticker      $EMO
 Chain       Monad
 Contract    0x81A224F8A62f52BdE942dBF23A56df77A10b7777
 Website     https://emonad.lol
-X           https://x.com/EmonadCoin   (@EmonadCoin)
+X           https://x.com/emonadmeme   (@emonadmeme)
+Instagram   https://www.instagram.com/emonadmeme/   (@emonadmeme)
+TikTok      https://www.tiktok.com/@emonadmeme   (@emonadmeme)
 Telegram    https://t.me/emonadcoin
 Buy         https://pump.fun/coin/0x81A224F8A62f52BdE942dBF23A56df77A10b7777
 Chart       https://dexscreener.com/monad/0x714a2694c8d4f0b1bfba0e5b76240e439df2182d
