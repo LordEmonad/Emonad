@@ -218,19 +218,20 @@ function storeRows(rows){
   drawGallery()
  }catch{report('Couldn’t save on this device. Check browser storage or delete an older prompt.')}
 }
-function setupGallery(){
- const save=button('Save',()=>{
+function saveCurrent(){
   const rows=saved()
   if(current&&!rows.some(r=>r.result.prompt===current.prompt)){
    storeRows([{key:crypto.randomUUID(),date:Date.now(),body:previous,result:current},...rows])
   }
- })
+}
+function setupGallery(){
+ const save=button('Save',saveCurrent)
  save.id='savePrompt'
  $('copy').before(save)
  const gallery=element('details','');gallery.id='gallery'
  const label=element('summary','');label.id='savedLabel'
  const wrap=element('div','');wrap.id='savedRows'
- gallery.append(label,element('p','Only in this browser for this account. Clearing site data removes saved prompts.'),wrap)
+ gallery.append(label,element('p','Automatically saved in this browser for this account. Clearing site data removes saved prompts.'),wrap)
  $('studio').append(gallery)
  const jump=button('Saved prompts',()=>{
   gallery.open=true;label.focus();gallery.scrollIntoView({block:'start'})
@@ -247,7 +248,7 @@ function drawGallery(){
  $('savedLabel').textContent='Saved prompts · '+rows.length
  $('savedJump').textContent='Saved prompts ('+rows.length+')'
  root.replaceChildren()
- if(!rows.length)root.append(element('small','Press Save next to Copy to keep a prompt here.'))
+ if(!rows.length)root.append(element('small','Your finished prompts will appear here automatically.'))
  for(const r of rows){
   const card=element('article','');card.className='card'
   const images=element('div','');images.className='savedCast'
@@ -302,6 +303,7 @@ async function run(body,recover){
   if(!studio)return
   quota(result.usage)
   show(body,result)
+  saveCurrent()
   stash({...task,result})
  }catch(err){
   if(studio){
@@ -318,7 +320,7 @@ async function init(){
  const s=await api('session')
  studio=s;$('gate').hidden=true;$('studio').innerHTML=s.html;$('studio').hidden=false
  quota(s.usage)
- $('privacy').textContent='Prompts are sent to Fortytwo to be rewritten and '+(s.saved?'saved for 30 days to improve Emonad.':'are not stored in our database.')+' This tab keeps your last rewrite for 10 minutes to recover after refresh.'
+ $('privacy').textContent='Prompts are sent to Fortytwo to be rewritten and '+(s.saved?'saved for 30 days to improve Emonad.':'are not stored in our database.')+' Completed prompts auto-save on this device. This tab keeps the last draft for 10 minutes.'
  const sheets=element('details','')
  sheets.id='castFiles'
  const rows=element('div','');rows.id='castRows'
