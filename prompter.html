@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="same-origin"><title>Emo Prompter · Emonad</title><link rel="icon" href="/favicon-32x32.png"><style>@font-face{font-family:Space;src:url(/fonts/SpaceGrotesk-latin.woff2)}@font-face{font-family:Anton;src:url(/fonts/Anton-Regular.ttf)}
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="same-origin"><title>Emonad Prompter · Emonad</title><link rel="icon" href="/favicon-32x32.png"><style>@font-face{font-family:Space;src:url(/fonts/SpaceGrotesk-latin.woff2)}@font-face{font-family:Anton;src:url(/fonts/Anton-Regular.ttf)}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0,#311739,transparent 56%),#08070b;color:white;font:16px/1.5 Space,Arial,sans-serif;min-height:100vh;color-scheme:dark}
 [hidden],#loading:empty{display:none!important}button,a,input,select,textarea,summary{font:inherit;color:inherit}a{text-decoration:none}button,summary,select{cursor:pointer}
 header,main,footer{width:min(1080px,92%);margin:auto}header,nav,.row,.mast,.brand{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
@@ -29,7 +29,7 @@ summary{padding:15px 0;color:#d5b4ff}.wide{width:100%;margin:10px 0 16px}#privac
 </style>
 <script defer data-clerk-publishable-key="pk_live_Y2xlcmsuZW1vbmFkLmxvbCQ" src="https://clerk.emonad.lol/npm/@clerk/clerk-js@latest/dist/clerk.browser.js"></script></head>
 <body><header><a href="/" class="brand"><img width="30" height="30" src="/favicon-32x32.png" alt="">emonad</a><nav><button id="access" hidden>Manage access</button><button id="logout" hidden>Sign out</button></nav></header>
-<main><section id="gate"><div class="eyebrow">EMONAD / CREATOR TOOLS</div><h1>Emo <em>Prompter</em></h1><p>A prompt tool for the Emonad community. Sign in with X so we can check if you're on the list.</p>
+<main><section id="gate"><div class="eyebrow">EMONAD / CREATOR TOOLS</div><h1>Emonad <em>Prompter</em></h1><p>A prompt tool for the Emonad community. Sign in with X so we can check if you're on the list.</p>
 <button id="login" class="primary" disabled>Sign in with X</button><p id="boot" role="status">Checking access…</p></section>
 <section id="studio" hidden></section><section id="panel" hidden></section>
 <p id="error" role="alert"></p></main><footer>i lost it all on day 1</footer><script type="module">const $=id=>document.getElementById(id)
@@ -68,14 +68,14 @@ async function api(path,body,binary=false){
 function showRequest(){
  if($('apply'))return
  const box=element('form','');box.id='apply'
- const label=element('label','What would you make with Emo?')
+ const label=element('label','What would you make with Emonad?')
  const reason=element('textarea','');reason.placeholder='Tell us a little about your idea and why you want access.'
  reason.required=true;reason.minLength=15;reason.maxLength=400;label.append(reason)
  const help=element('small','Your X handle and message go to the admins. Leave out private info. 15–400 characters.')
  const submit=element('button','Request access');submit.className='primary wide'
  const status=element('p','');status.setAttribute('role','status')
  box.append(label,help,submit,status);$('gate').append(box)
- const pending=()=>{box.replaceChildren(element('h2','Request sent.'),element('p','Emo has your note. Come back here after approval.'),button('Check access',()=>location.reload()))}
+ const pending=()=>{box.replaceChildren(element('h2','Request sent.'),element('p','Emonad has your note. Come back here after approval.'),button('Check access',()=>location.reload()))}
  box.onsubmit=async e=>{
   e.preventDefault()
   if(reason.value.trim().length<15){status.textContent='Give us at least 15 characters.';return}
@@ -116,7 +116,7 @@ function download(url,name){
 }
 function renderRefs(root,ids){
  root.replaceChildren()
- const items=ids.map((id,i)=>({id,name:studio.characters.find(c=>c.id===id).name,tag:'@image'+(i+1),stem:'0'+(i+1)+'_image'+(i+1)+'_'+id}))
+ const items=ids.map((id,i)=>({id,name:studio.characters.find(c=>c.id===id).name,tag:'@image'+(i+1),stem:'0'+(i+1)+'_image'+(i+1)+'_'+(id==='emo'?'emonad':id)}))
  const choose=element('select','')
  choose.setAttribute('aria-label','Reference format')
  choose.add(new Option('Full reference sheets','sheet'))
@@ -159,10 +159,10 @@ function renderRefs(root,ids){
 async function run(body){
  if(busy)return
  if(!body.characters.length)return report('Pick someone first.')
- if(!body.idea.trim())return report('Give Emo an idea first.')
+ if(!body.idea.trim())return report('Give Emonad an idea first.')
  busy=true;report('');$('form').querySelector('fieldset').disabled=true
  $('output').hidden=true;$('empty').hidden=true
- const lines=['Emo is thinking…','Trying to look inspired…','Still typing. Tragically.']
+ const lines=['Emonad is thinking…','Trying to look inspired…','Still typing. Tragically.']
  let i=0;$('loading').textContent=lines[0]
  const timer=setInterval(()=>{if($('loading'))$('loading').textContent=lines[++i%3]},2800)
  if(innerWidth<781)$('loading').scrollIntoView({block:'center'})
@@ -188,7 +188,7 @@ async function init(){
  const s=await api('session')
  studio=s;$('gate').hidden=true;$('studio').innerHTML=s.html;$('studio').hidden=false
  quota(s.usage)
- $('privacy').textContent='Prompts are sent to Fortytwo to be rewritten and '+(s.saved?'saved for 30 days to improve Emo.':'are not stored by us.')
+ $('privacy').textContent='Prompts are sent to Fortytwo to be rewritten and '+(s.saved?'saved for 30 days to improve Emonad.':'are not stored by us.')
  const sheets=element('details','')
  sheets.id='castFiles'
  const rows=element('div','');rows.id='castRows'
