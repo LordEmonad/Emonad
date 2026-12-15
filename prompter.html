@@ -16,13 +16,13 @@ fieldset{margin:0;border:none;padding:0;min-width:0}label,b,summary{font-weight:
 #cast button{position:relative;padding:5px 5px 8px}#cast img{padding-top:19px;background:#faf9fc;display:block;width:100%;height:clamp(100px,11vw,150px);object-fit:contain;border-radius:8px;margin-bottom:6px}
 #cast [aria-pressed=true]{border-color:#cfacff;background:#492771;box-shadow:0 0 0 1px #cfacff}
 #cast small{position:absolute;left:8px;top:9px;color:white;background:#481f66;padding:2px 5px;border-radius:5px}#cast small:empty{display:none}
-#order{margin-bottom:24px}#order .row,#refs .row{padding:6px 0;border-bottom:1px solid #ffffff14;font-size:14px}
+#order{margin-bottom:16px}#castFiles{margin:-10px 0 12px}.downloads .row button{padding:9px;font-size:14px}.downloads select{margin-top:12px}#order .row,.downloads .row{padding:6px 0;border-bottom:1px solid #ffffff14;font-size:14px}
 #order button{padding:6px 12px;min-height:38px}.row strong{flex:1;color:#d5b5fa}
 textarea,input:not([type=radio],[type=checkbox]),select{width:100%;min-width:0;display:block;background:#0d0912;border:1px solid #ffffff30;border-radius:12px;padding:12px;margin:7px 0 14px}
 textarea{min-height:112px;resize:vertical}#prompt{min-height:290px}.result:has(#output:not([hidden])){align-items:start}.modes{display:flex;background:#08070b;border-radius:13px;padding:4px}.modes label{flex:1;position:relative;cursor:pointer}.modes input{position:absolute;opacity:0}.modes span{display:block;text-align:center;padding:9px;border-radius:10px;color:#bcaec9}.modes :checked+span{background:#522b5f;color:white}
 summary{padding:15px 0;color:#d5b4ff}.wide{width:100%;margin:10px 0 16px}#privacy{display:block;line-height:1.45}
 .result{background:radial-gradient(ellipse at 65% 35%,#301e45,transparent 70%),#120e18;display:grid;align-items:center}#empty,#loading{text-align:center;max-width:300px;margin:auto}#empty span{font-size:70px;color:#bb93f5}h2{letter-spacing:-.05em;margin:12px 0}
-#refs img{width:44px;height:48px;background:white;object-fit:contain;border-radius:7px}.download{padding:9px}#refs span{flex:1}#notes{color:#d7baf8;font-size:14px}#error{color:#ffc2d3;text-align:center}footer{padding:20px 0 36px;text-align:center}
+.downloads img{width:44px;height:48px;background:white;object-fit:contain;border-radius:7px}.download{padding:9px}.downloads span{flex:1}#notes{color:#d7baf8;font-size:14px}#error{color:#ffc2d3;text-align:center}footer{padding:20px 0 36px;text-align:center}
 #panel .card{margin-top:16px}#panel pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#d9c9ed}#panel summary{overflow-wrap:anywhere}#panel details{border-bottom:1px solid #ffffff26}
 @media(max-width:780px){.grid{grid-template-columns:1fr}.result:has(#output[hidden]):has(#loading:empty){display:none}main{padding-top:28px}nav{gap:5px}nav button{font-size:12px}.brand{font-size:17px;gap:5px}#cast{gap:7px}#cast button{font-size:14px}#cast small{font-size:11px}.card{border-radius:17px}#empty{padding:25px 0}#gate{margin:5vh auto}.row{gap:6px}}
 @media(prefers-reduced-motion:no-preference){#gate,.card,#output{animation:enter .38s ease-out}#loading:not(:empty){animation:pulse 1.2s alternate infinite}@keyframes pulse{to{opacity:.5}}@keyframes enter{from{opacity:0;transform:translateY(8px)}}}
@@ -70,6 +70,9 @@ function ordered(){
   const n=selected.indexOf(b.dataset.key)
   b.setAttribute('aria-pressed',n>=0);b.querySelector('small').textContent=n>=0?'@image'+(n+1):''
  }
+ const castFiles=$('castFiles')
+ castFiles.hidden=!selected.length
+ renderRefs($('castRows'),selected)
  if(selected.length<2)return
  selected.forEach((id,i)=>{
   const row=element('div',''),name=studio.characters.find(c=>c.id===id).name
@@ -90,6 +93,48 @@ function quota(u){$('quota').textContent=u.remainingToday+' of '+u.cap+' left to
 function download(url,name){
  const a=element('a','Download ↓');a.className='download';a.href=url;a.download=name;a.setAttribute('aria-label','Download '+name);return a
 }
+function renderRefs(root,ids){
+ root.replaceChildren()
+ const items=ids.map((id,i)=>({id,name:studio.characters.find(c=>c.id===id).name,tag:'@image'+(i+1),stem:'0'+(i+1)+'_image'+(i+1)+'_'+id}))
+ const choose=element('select','')
+ choose.setAttribute('aria-label','Reference format')
+ choose.add(new Option('Full reference sheets','sheet'))
+ choose.add(new Option('Single character images','primary'))
+ const rows=element('div','')
+ const zip=button('',async()=>{
+  const kind=choose.value
+  zip.disabled=true
+  try{
+   const url=await api('zip',{characters:ids,kind},true)
+   download(url,kind==='sheet'?'emonad-sheets.zip':'emonad-characters.zip').click()
+   setTimeout(()=>URL.revokeObjectURL(url),30000)
+  }catch(e){report(e.message)}finally{zip.disabled=false}
+ })
+ zip.className='wide'
+ if(root.id==='refs')zip.id='zip'
+ function draw(){
+  rows.replaceChildren()
+  const sheet=choose.value==='sheet'
+  for(const f of items){
+   const row=element('div','');row.className='row'
+   const img=new Image();img.src=$(f.id).querySelector('img').src;img.alt=''
+   const file=f.stem+(sheet?'-sheet.png':'.png')
+   const get=button(sheet?'Sheet ↓':'Image ↓',async()=>{
+    get.disabled=true
+    try{
+     const url=sheet?await api('refs/'+f.id+'/sheet',null,true):$(f.id).querySelector('img').src
+     download(url,file).click()
+     if(sheet)setTimeout(()=>URL.revokeObjectURL(url),30000)
+    }catch(e){report(e.message)}finally{get.disabled=false}
+   })
+   get.setAttribute('aria-label','Download '+f.name+(sheet?' reference sheet':' character image'))
+   row.append(img,element('span',f.tag+' · '+f.name),get);rows.append(row)
+  }
+  zip.textContent=sheet?'Download sheets (ZIP) ↓':'Download images (ZIP) ↓'
+ }
+ choose.onchange=draw
+ root.classList.add('downloads');root.append(choose,rows,zip);draw()
+}
 async function run(body){
  if(busy)return
  if(!body.characters.length)return report('Pick someone first.')
@@ -105,12 +150,7 @@ async function run(body){
   previous=body;quota(result.usage)
   $('prompt').value=result.prompt;$('copy').textContent='Copy'
   $('neg').hidden=!result.negative_prompt;$('negative').textContent=result.negative_prompt;$('notes').textContent=result.notes
-  $('refs').replaceChildren()
-  for(const f of result.refs){
-   const row=element('div','');row.className='row'
-   const img=new Image();img.src=$(f.id).querySelector('img').src;img.alt=''
-   row.append(img,element('span',f.tag+' · '+f.name),download(img.src,f.filename));$('refs').append(row)
-  }
+  renderRefs($('refs'),result.refs.map(f=>f.id))
   $('output').hidden=false;$('prompt').focus({preventScroll:true})
   if(innerWidth<781)$('output').scrollIntoView({block:'start'})
  }catch(err){
@@ -128,6 +168,12 @@ async function init(){
  studio=s;$('gate').hidden=true;$('studio').innerHTML=s.html;$('studio').hidden=false
  quota(s.usage)
  $('privacy').textContent='Prompts are sent to Fortytwo to be rewritten and '+(s.saved?'saved for 30 days to improve Emo.':'are not stored by us.')
+ const sheets=element('details','')
+ sheets.id='castFiles'
+ const rows=element('div','');rows.id='castRows'
+ sheets.append(element('summary','Download references'),rows)
+ $('order').after(sheets)
+ $('zip')?.remove()
  for(const c of s.characters){
   const b=button('',()=>{selected=selected.includes(c.id)?selected.filter(x=>x!==c.id):[...selected,c.id];ordered()})
   b.id=c.id;b.dataset.key=c.id;const img=new Image();img.alt=''
@@ -148,10 +194,6 @@ async function init(){
  }
  $('edit').onclick=()=>{$('idea').focus();$('idea').scrollIntoView({block:'center'})}
  $('again').onclick=()=>run(previous)
- $('zip').onclick=async()=>{
-  try{const url=await api('zip',{characters:previous.characters},true);download(url,'emonad-refs.zip').click()}
-  catch(e){report(e.message)}
- }
  if(s.admin){
   const script=element('script',s.admin);document.head.append(script)
   $('access').hidden=false
@@ -160,6 +202,7 @@ async function init(){
  }
  $('rewrite').disabled=true
  await Promise.all(s.characters.map(async c=>{$(c.id).querySelector('img').src=await api('refs/'+c.id+'/primary',null,true)}))
+ renderRefs($('castRows'),selected)
  $('rewrite').disabled=false
 }
 $('logout').onclick=()=>{clear();Clerk.signOut({redirectUrl:location.origin+'/prompter'})}
