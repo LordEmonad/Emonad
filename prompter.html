@@ -1,0 +1,180 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="same-origin"><title>Emo Prompter · Emonad</title><link rel="icon" href="/favicon-32x32.png"><style>@font-face{font-family:Space;src:url(/fonts/SpaceGrotesk-latin.woff2)}@font-face{font-family:Anton;src:url(/fonts/Anton-Regular.ttf)}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0,#311739,transparent 56%),#08070b;color:white;font:16px/1.5 Space,Arial,sans-serif;min-height:100vh;color-scheme:dark}
+[hidden],#loading:empty{display:none!important}button,a,input,select,textarea,summary{font:inherit;color:inherit}a{text-decoration:none}button,summary,select{cursor:pointer}
+header,main,footer{width:min(1080px,92%);margin:auto}header,nav,.row,.mast,.brand{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header{padding:19px 0;border-bottom:1px solid #ffffff21}.brand{font-size:21px;font-weight:700;letter-spacing:-1px}
+button,.download{border:1px solid #ffffff29;border-radius:12px;background:#231a2e;font-weight:600;padding:10px 15px;transition:.18s}button:hover,.download:hover{border-color:#b894d8;background:#44225b}button:active{transform:scale(.97)}button:disabled{opacity:.5;cursor:default}button.primary{color:#100715;background:#d0a9ff;padding:14px 25px;border:0}button.primary:hover{background:#ecd8ff}
+:focus-visible,input:focus-visible+span{outline:3px solid #edabe9;outline-offset:2px}
+nav button{font-size:14px;padding:9px}
+main{padding:48px 0 24px}#gate{max-width:720px;margin:10vh auto;text-align:center;padding:8vh 0;background:radial-gradient(ellipse,#44224b66,transparent 70%)}
+.eyebrow,footer{color:#caa4ed;font:13px monospace;letter-spacing:.15em}
+h1{font:clamp(44px,6vw,79px)/1.12 Anton,Impact,sans-serif;margin:0;text-transform:uppercase}em{font-style:normal;color:#c6a3fa}#gate h1{margin:22px 0}#gate p{max-width:420px;margin:24px auto}
+p{color:#cdc5d5;margin:12px 0 24px;overflow-wrap:anywhere}small,#boot,footer{color:#bcaec9}#quota{border-radius:50px;background:#281739;color:#dabafa;padding:8px 14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.card{border:1px solid #ffffff21;background:#15111cf2;border-radius:24px;padding:clamp(16px,2.4vw,32px);min-width:0}
+fieldset{margin:0;border:none;padding:0;min-width:0}label,b,summary{font-weight:600}#cast{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:15px 0}
+#cast button{position:relative;padding:5px 5px 8px}#cast img{padding-top:19px;background:#faf9fc;display:block;width:100%;height:clamp(100px,11vw,150px);object-fit:contain;border-radius:8px;margin-bottom:6px}
+#cast [aria-pressed=true]{border-color:#cfacff;background:#492771;box-shadow:0 0 0 1px #cfacff}
+#cast small{position:absolute;left:8px;top:9px;color:white;background:#481f66;padding:2px 5px;border-radius:5px}#cast small:empty{display:none}
+#order{margin-bottom:24px}#order .row,#refs .row{padding:6px 0;border-bottom:1px solid #ffffff14;font-size:14px}
+#order button{padding:6px 12px;min-height:38px}.row strong{flex:1;color:#d5b5fa}
+textarea,input:not([type=radio],[type=checkbox]),select{width:100%;min-width:0;display:block;background:#0d0912;border:1px solid #ffffff30;border-radius:12px;padding:12px;margin:7px 0 14px}
+textarea{min-height:112px;resize:vertical}#prompt{min-height:290px}.result:has(#output:not([hidden])){align-items:start}.modes{display:flex;background:#08070b;border-radius:13px;padding:4px}.modes label{flex:1;position:relative;cursor:pointer}.modes input{position:absolute;opacity:0}.modes span{display:block;text-align:center;padding:9px;border-radius:10px;color:#bcaec9}.modes :checked+span{background:#522b5f;color:white}
+summary{padding:15px 0;color:#d5b4ff}.wide{width:100%;margin:10px 0 16px}#privacy{display:block;line-height:1.45}
+.result{background:radial-gradient(ellipse at 65% 35%,#301e45,transparent 70%),#120e18;display:grid;align-items:center}#empty,#loading{text-align:center;max-width:300px;margin:auto}#empty span{font-size:70px;color:#bb93f5}h2{letter-spacing:-.05em;margin:12px 0}
+#refs img{width:44px;height:48px;background:white;object-fit:contain;border-radius:7px}.download{padding:9px}#refs span{flex:1}#notes{color:#d7baf8;font-size:14px}#error{color:#ffc2d3;text-align:center}footer{padding:20px 0 36px;text-align:center}
+#panel .card{margin-top:16px}#panel pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#d9c9ed}#panel summary{overflow-wrap:anywhere}#panel details{border-bottom:1px solid #ffffff26}
+@media(max-width:780px){.grid{grid-template-columns:1fr}.result:has(#output[hidden]):has(#loading:empty){display:none}main{padding-top:28px}nav{gap:5px}nav button{font-size:12px}.brand{font-size:17px;gap:5px}#cast{gap:7px}#cast button{font-size:14px}#cast small{font-size:11px}.card{border-radius:17px}#empty{padding:25px 0}#gate{margin:5vh auto}.row{gap:6px}}
+@media(prefers-reduced-motion:no-preference){#gate,.card,#output{animation:enter .38s ease-out}#loading:not(:empty){animation:pulse 1.2s alternate infinite}@keyframes pulse{to{opacity:.5}}@keyframes enter{from{opacity:0;transform:translateY(8px)}}}
+</style>
+<script defer data-clerk-publishable-key="pk_live_Y2xlcmsuZW1vbmFkLmxvbCQ" src="https://clerk.emonad.lol/npm/@clerk/clerk-js@latest/dist/clerk.browser.js"></script></head>
+<body><header><a href="/" class="brand"><img width="30" height="30" src="/favicon-32x32.png" alt="">emonad</a><nav><button id="access" hidden>Manage access</button><button id="logout" hidden>Sign out</button></nav></header>
+<main><section id="gate"><div class="eyebrow">EMONAD / CREATOR TOOLS</div><h1>Emo <em>Prompter</em></h1><p>A prompt tool for the Emonad community. Sign in with X so we can check if you're on the list.</p>
+<button id="login" class="primary" disabled>Sign in with X</button><p id="boot" role="status">Checking access…</p></section>
+<section id="studio" hidden></section><section id="panel" hidden></section>
+<p id="error" role="alert"></p></main><footer>i lost it all on day 1</footer><script type="module">const $=id=>document.getElementById(id)
+const element=(type,text)=>{const el=document.createElement(type);el.textContent=text;return el}
+const button=(text,fn)=>{const el=element('button',text);el.type='button';el.onclick=fn;return el}
+const urls=[]
+let user,selected=[],busy=false,previous,studio,sessionKey
+const report=message=>{$('error').textContent=message;if(message)$('error').scrollIntoView({block:'nearest'})}
+function clear(){
+ for(const url of urls.splice(0))URL.revokeObjectURL(url)
+ for(const k of ['studio','panel','access'])$(k).hidden=true
+ $('studio').replaceChildren()
+ $('panel').replaceChildren()
+ selected=[];previous=null;studio=null
+}
+async function api(path,body,binary=false){
+ const token=await Clerk.session?.getToken()
+ if(!token){clear();location.replace('/prompter');throw Error('Sign in again.')}
+ const r=await fetch((location.hostname==='emonad.lol'?'https://prompter.emonad.lol':'')+'/api/prompter/'+path,{method:body?'POST':'GET',headers:{Authorization:'Bearer '+token,...(body?{'Content-Type':'application/json','X-Prompter':'1'}:{})},body:body?JSON.stringify(body):undefined,cache:'no-store'})
+ if(r.ok&&binary){
+  const url=URL.createObjectURL(await r.blob());urls.push(url);return url
+ }
+ const data=await r.json().catch(()=>null)
+ if(!r.ok||!data){
+  const msg=data?.error?.message||'Something broke. Not your fault. Probably.'
+  if(r.status===403||r.status===401){
+   clear();$('gate').hidden=false;$('gate').querySelector('h1').textContent=r.status===403?"You're not on the list.":"Sign in again"
+   $('gate').querySelector('p').textContent=msg;$('boot').textContent=''
+   $('login').hidden=r.status===403
+  }
+  throw Error(msg)
+ }
+ return data
+}
+function ordered(){
+ $('order').replaceChildren()
+ for(const b of $('cast').children){
+  const n=selected.indexOf(b.dataset.key)
+  b.setAttribute('aria-pressed',n>=0);b.querySelector('small').textContent=n>=0?'@image'+(n+1):''
+ }
+ if(selected.length<2)return
+ selected.forEach((id,i)=>{
+  const row=element('div',''),name=studio.characters.find(c=>c.id===id).name
+  row.className='row';row.append(element('strong','@image'+(i+1)+' · '+name))
+  for(const d of [-1,1]){
+   const b=button(d===1?'↓':'↑',()=>{
+    const j=i+d
+    selected.splice(i,1);selected.splice(j,0,id);ordered()
+    $('order').children[j].querySelector('button:not(:disabled)').focus()
+   })
+   b.setAttribute('aria-label','Move '+name+(d===1?' down':' up'))
+   b.disabled=!selected[i+d];row.append(b)
+  }
+  $('order').append(row)
+ })
+}
+function quota(u){$('quota').textContent=u.remainingToday+' of '+u.cap+' left today'}
+function download(url,name){
+ const a=element('a','Download ↓');a.className='download';a.href=url;a.download=name;a.setAttribute('aria-label','Download '+name);return a
+}
+async function run(body){
+ if(busy)return
+ if(!body.characters.length)return report('Pick someone first.')
+ if(!body.idea.trim())return report('Give Emo an idea first.')
+ busy=true;report('');$('form').querySelector('fieldset').disabled=true
+ $('output').hidden=true;$('empty').hidden=true
+ const lines=['Emo is thinking…','Trying to look inspired…','Still typing. Tragically.']
+ let i=0;$('loading').textContent=lines[0]
+ const timer=setInterval(()=>{if($('loading'))$('loading').textContent=lines[++i%3]},2800)
+ if(innerWidth<781)$('loading').scrollIntoView({block:'center'})
+ try{
+  const result=await api('rewrite',body)
+  previous=body;quota(result.usage)
+  $('prompt').value=result.prompt;$('copy').textContent='Copy'
+  $('neg').hidden=!result.negative_prompt;$('negative').textContent=result.negative_prompt;$('notes').textContent=result.notes
+  $('refs').replaceChildren()
+  for(const f of result.refs){
+   const row=element('div','');row.className='row'
+   const img=new Image();img.src=$(f.id).querySelector('img').src;img.alt=''
+   row.append(img,element('span',f.tag+' · '+f.name),download(img.src,f.filename));$('refs').append(row)
+  }
+  $('output').hidden=false;$('prompt').focus({preventScroll:true})
+  if(innerWidth<781)$('output').scrollIntoView({block:'start'})
+ }catch(err){
+  if(studio){
+   $('output').hidden=!previous;$('empty').hidden=!!previous;report(err.message)
+   api('session').then(s=>quota(s.usage)).catch(()=>{})
+  }
+ }finally{
+  busy=false;clearInterval(timer)
+  if(studio){$('loading').textContent='';$('form').querySelector('fieldset').disabled=false}
+ }
+}
+async function init(){
+ const s=await api('session')
+ studio=s;$('gate').hidden=true;$('studio').innerHTML=s.html;$('studio').hidden=false
+ quota(s.usage)
+ $('privacy').textContent='Prompts are sent to Fortytwo to be rewritten and '+(s.saved?'saved for 30 days to improve Emo.':'are not stored by us.')
+ for(const c of s.characters){
+  const b=button('',()=>{selected=selected.includes(c.id)?selected.filter(x=>x!==c.id):[...selected,c.id];ordered()})
+  b.id=c.id;b.dataset.key=c.id;const img=new Image();img.alt=''
+  b.append(img,element('small',''),c.name);$('cast').append(b)
+ }
+ ordered()
+ $('idea').oninput=()=>{$('count').textContent=$('idea').value.length+' / 1000'}
+ const form=$('form')
+ form.onchange=()=>{$('video').hidden=form.elements.mode.value!=='video'}
+ form.onsubmit=e=>{
+  e.preventDefault()
+  const mode=form.elements.mode.value
+  run({characters:[...selected],idea:$('idea').value,mode,style:$('style').value,aspect_ratio:$('ratio').value,...(mode==='video'?{camera:$('camera').value,motion:$('motion').value,duration_seconds:Number($('duration').value)}:{})})
+ }
+ $('copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText($('prompt').value);$('copy').textContent='Copied ✓'}
+  catch{$('prompt').select();$('copy').textContent='Selected'}
+ }
+ $('edit').onclick=()=>{$('idea').focus();$('idea').scrollIntoView({block:'center'})}
+ $('again').onclick=()=>run(previous)
+ $('zip').onclick=async()=>{
+  try{const url=await api('zip',{characters:previous.characters},true);download(url,'emonad-refs.zip').click()}
+  catch(e){report(e.message)}
+ }
+ if(s.admin){
+  const script=element('script',s.admin);document.head.append(script)
+  $('access').hidden=false
+  $('access').onclick=()=>window.manage({$,api,report,button,element}).catch(e=>report(e.message))
+  if(location.hash==='#admin'||location.pathname==='/prompter/admin')$('access').click()
+ }
+ $('rewrite').disabled=true
+ await Promise.all(s.characters.map(async c=>{$(c.id).querySelector('img').src=await api('refs/'+c.id+'/primary',null,true)}))
+ $('rewrite').disabled=false
+}
+$('logout').onclick=()=>{clear();Clerk.signOut({redirectUrl:location.origin+'/prompter'})}
+$('login').onclick=()=>Clerk.openSignIn({afterSignInUrl:'/prompter',afterSignUpUrl:'/prompter',forceRedirectUrl:'/prompter'})
+try{
+ await Clerk.load()
+ $('boot').textContent=''
+ Clerk.addListener(({user:u,session})=>{
+  const key=session?.id||u?.id||''
+  if(sessionKey===key)return
+  if(sessionKey!==undefined){clear();location.replace('/prompter');return}
+  sessionKey=key;user=u;$('logout').hidden=!u;$('login').hidden=!!u
+  if(!u){$('login').disabled=false;return}
+  $('boot').textContent='Checking the list…'
+  init().catch(e=>{if($('gate').hidden)report(e.message);else if($('boot').textContent)$('boot').textContent=e.message})
+ })
+}catch{$('boot').textContent='Sign-in didn’t load. Refresh to try again.'}
+</script></body></html>
