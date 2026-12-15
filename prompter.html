@@ -9,7 +9,7 @@ button,.download{border:1px solid #ffffff29;border-radius:12px;background:#231a2
 nav button{font-size:14px;padding:9px}
 main{padding:48px 0 24px}#gate{max-width:720px;margin:10vh auto;text-align:center;padding:8vh 0;background:radial-gradient(ellipse,#44224b66,transparent 70%)}
 .eyebrow,footer{color:#caa4ed;font:13px monospace;letter-spacing:.15em}
-h1{font:clamp(44px,6vw,79px)/1.12 Anton,Impact,sans-serif;margin:0;text-transform:uppercase}em{font-style:normal;color:#c6a3fa}#gate h1{margin:22px 0}#gate p{max-width:420px;margin:24px auto}
+h1{font:clamp(44px,6vw,79px)/1.12 Anton,Impact,sans-serif;margin:0;text-transform:uppercase}em{font-style:normal;color:#c6a3fa}#apply{max-width:460px;margin:22px auto 0;padding:20px;text-align:left;background:#18121e;border:1px solid #ffffff2b;border-radius:20px}#apply small{display:block;margin-bottom:8px}#apply p{margin:4px 0 12px}#gate:has(#apply){margin:0 auto;padding:12px 0}#gate h1{margin:22px 0}#gate p{max-width:420px;margin:24px auto}
 p{color:#cdc5d5;margin:12px 0 24px;overflow-wrap:anywhere}small,#boot,footer{color:#bcaec9}#quota{border-radius:50px;background:#281739;color:#dabafa;padding:8px 14px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.card{border:1px solid #ffffff21;background:#15111cf2;border-radius:24px;padding:clamp(16px,2.4vw,32px);min-width:0}
 fieldset{margin:0;border:none;padding:0;min-width:0}label,b,summary{font-weight:600}#cast{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:15px 0}
@@ -59,10 +59,31 @@ async function api(path,body,binary=false){
    clear();$('gate').hidden=false;$('gate').querySelector('h1').textContent=r.status===403?"You're not on the list.":"Sign in again"
    $('gate').querySelector('p').textContent=msg;$('boot').textContent=''
    $('login').hidden=r.status===403
+   if(data?.error?.code==='denied'&&path==='session')showRequest()
   }
   throw Error(msg)
  }
  return data
+}
+function showRequest(){
+ if($('apply'))return
+ const box=element('form','');box.id='apply'
+ const label=element('label','What would you make with Emo?')
+ const reason=element('textarea','');reason.placeholder='Tell us a little about your idea and why you want access.'
+ reason.required=true;reason.minLength=15;reason.maxLength=400;label.append(reason)
+ const help=element('small','Your X handle and message go to the admins. Leave out private info. 15–400 characters.')
+ const submit=element('button','Request access');submit.className='primary wide'
+ const status=element('p','');status.setAttribute('role','status')
+ box.append(label,help,submit,status);$('gate').append(box)
+ const pending=()=>{box.replaceChildren(element('h2','Request sent.'),element('p','Emo has your note. Come back here after approval.'),button('Check access',()=>location.reload()))}
+ box.onsubmit=async e=>{
+  e.preventDefault()
+  if(reason.value.trim().length<15){status.textContent='Give us at least 15 characters.';return}
+  submit.disabled=true
+  try{await api('apply',{message:reason.value});pending()}
+  catch(err){status.textContent=err.message;submit.disabled=false}
+ }
+ api('apply').then(s=>{if(s.pending)pending()}).catch(()=>{})
 }
 function ordered(){
  $('order').replaceChildren()
