@@ -26,6 +26,24 @@ summary{padding:15px 0;color:#d5b4ff}.wide{width:100%;margin:10px 0 16px}#privac
 #panel .card{margin-top:16px}#panel pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#d9c9ed}#panel summary{overflow-wrap:anywhere}#panel details{border-bottom:1px solid #ffffff26}
 @media(max-width:780px){.grid{grid-template-columns:1fr}.result:has(#output[hidden]):has(#loading:empty){display:none}main{padding-top:28px}nav{gap:5px}nav button{font-size:12px}.brand{font-size:17px;gap:5px}#cast{gap:7px}#cast button{font-size:14px}#cast small{font-size:11px}.card{border-radius:17px}#empty{padding:25px 0}#gate{margin:5vh auto}.row{gap:6px}}
 @media(prefers-reduced-motion:no-preference){#gate,.card,#output{animation:enter .38s ease-out}#loading:not(:empty){animation:pulse 1.2s alternate infinite}@keyframes pulse{to{opacity:.5}}@keyframes enter{from{opacity:0;transform:translateY(8px)}}}
+#gallery{margin-top:26px;padding:4px 0 24px;border-top:1px solid #ffffff24}
+#gallery summary{font-size:22px;letter-spacing:-.04em}
+#gallery>p{margin:0 0 16px;font-size:14px}
+#savedRows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+#savedRows article{display:flex;flex-direction:column;padding:18px}
+#savedRows h3,#savedRows p{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+#savedRows h3{-webkit-line-clamp:2;margin:8px 0 0}
+#savedRows p{-webkit-line-clamp:3;font-size:14px}
+#savedRows .row{margin-top:auto;justify-content:start}
+#savedRows button,#output .row button{font-size:14px;padding:10px 12px}
+#savedRows button:last-child{margin-left:auto;color:#ffadce;background:none}
+.savedCast{display:flex;gap:7px;margin-bottom:12px}
+.savedCast img{background:white;border-radius:12px;width:58px;height:62px;object-fit:contain}
+#savePrompt{margin-left:auto;background:#522b5f}
+#savedJump{margin-left:auto}
+@media(max-width:780px){.mast h1{width:100%}#savedJump{margin:0;padding:9px;font-size:13px}#quota{padding:7px;font-size:12px}}
+@media(max-width:400px){#output .row button{padding:9px;font-size:13px}}
+@media(max-width:355px){#output label{width:100%}}
 </style>
 <script defer data-clerk-publishable-key="pk_live_Y2xlcmsuZW1vbmFkLmxvbCQ" src="https://clerk.emonad.lol/npm/@clerk/clerk-js@latest/dist/clerk.browser.js"></script></head>
 <body><header><a href="/" class="brand"><img width="30" height="30" src="/favicon-32x32.png" alt="">emonad</a><nav><button id="access" hidden>Manage access</button><button id="logout" hidden>Sign out</button></nav></header>
@@ -39,6 +57,7 @@ const urls=[]
 let user,selected=[],busy=false,previous,studio,sessionKey
 const report=message=>{$('error').textContent=message;if(message)$('error').scrollIntoView({block:'nearest'})}
 function clear(){
+ try{sessionStorage.removeItem(draftKey())}catch{}
  for(const url of urls.splice(0))URL.revokeObjectURL(url)
  for(const k of ['studio','panel','access'])$(k).hidden=true
  $('studio').replaceChildren()
@@ -61,7 +80,7 @@ async function api(path,body,binary=false){
    $('login').hidden=r.status===403
    if(data?.error?.code==='denied'&&path==='session')showRequest()
   }
-  throw Error(msg)
+  throw Object.assign(Error(msg),{status:r.status,code:data?.error?.code})
  }
  return data
 }
@@ -156,27 +175,138 @@ function renderRefs(root,ids){
  choose.onchange=draw
  root.classList.add('downloads');root.append(choose,rows,zip);draw()
 }
-async function run(body){
+const draftKey=()=>'prompter:tab:'+sessionKey
+const libraryKey=()=>'prompter:saved:'+user.id
+let current,expiry
+function stash(data){
+ clearTimeout(expiry)
+ const k=draftKey()
+ try{
+  if(!data){sessionStorage.removeItem(k);return}
+  sessionStorage.setItem(k,JSON.stringify(data))
+  expiry=setTimeout(()=>sessionStorage.removeItem(k),Math.max(0,data.start+600000-Date.now()))
+ }catch{}
+}
+function restore(body){
+ selected=[...body.characters];ordered()
+ $('idea').value=body.idea;$('idea').oninput()
+ const f=$('form')
+ f.elements.mode.value=body.mode;f.onchange()
+ $('style').value=body.style;$('ratio').value=body.aspect_ratio
+ $('duration').value=body.duration_seconds??5
+ $('camera').value=body.camera??'auto';$('motion').value=body.motion??'normal'
+}
+function show(body,result){
+ previous=body;current=result
+ $('prompt').value=result.prompt;$('copy').textContent='Copy'
+ $('neg').hidden=!result.negative_prompt;$('negative').textContent=result.negative_prompt;$('notes').textContent=result.notes
+ renderRefs($('refs'),result.refs.map(f=>f.id))
+ $('empty').hidden=true;$('output').hidden=false
+ drawGallery()
+ $('prompt').focus({preventScroll:true})
+ if(innerWidth<781)$('output').scrollIntoView({block:'start'})
+}
+function saved(){
+ try{
+  const rows=JSON.parse(localStorage.getItem(libraryKey())||'[]')
+  return Array.isArray(rows)?rows:[]
+ }catch{return []}
+}
+function storeRows(rows){
+ try{
+  localStorage.setItem(libraryKey(),JSON.stringify(rows))
+  drawGallery()
+ }catch{report('Couldn’t save on this device. Check browser storage or delete an older prompt.')}
+}
+function setupGallery(){
+ const save=button('Save',()=>{
+  const rows=saved()
+  if(current&&!rows.some(r=>r.result.prompt===current.prompt)){
+   storeRows([{key:crypto.randomUUID(),date:Date.now(),body:previous,result:current},...rows])
+  }
+ })
+ save.id='savePrompt'
+ $('copy').before(save)
+ const gallery=element('details','');gallery.id='gallery'
+ const label=element('summary','');label.id='savedLabel'
+ const wrap=element('div','');wrap.id='savedRows'
+ gallery.append(label,element('p','Only in this browser for this account. Clearing site data removes saved prompts.'),wrap)
+ $('studio').append(gallery)
+ const jump=button('Saved prompts',()=>{
+  gallery.open=true;label.focus();gallery.scrollIntoView({block:'start'})
+ })
+ jump.id='savedJump';$('quota').before(jump)
+ window.addEventListener('storage',e=>{if(studio&&e.key===libraryKey())drawGallery()})
+ drawGallery()
+}
+function drawGallery(){
+ const rows=saved(),root=$('savedRows')
+ const exists=rows.some(r=>r.result.prompt===current?.prompt)
+ $('savePrompt').textContent=exists?'Saved ✓':'Save'
+ $('savePrompt').disabled=exists
+ $('savedLabel').textContent='Saved prompts · '+rows.length
+ $('savedJump').textContent='Saved prompts ('+rows.length+')'
+ root.replaceChildren()
+ if(!rows.length)root.append(element('small','Press Save next to Copy to keep a prompt here.'))
+ for(const r of rows){
+  const card=element('article','');card.className='card'
+  const images=element('div','');images.className='savedCast'
+  for(const c of r.result.refs){
+   const img=new Image()
+   img.alt=c.name;img.src=$(c.id).querySelector('img').src;images.append(img)
+  }
+  const meta=[r.body.mode,r.body.aspect_ratio,r.body.duration_seconds?r.body.duration_seconds+'s':'',new Date(r.date).toLocaleDateString()].filter(Boolean).join(' · ')
+  card.append(images,element('small',meta),element('h3',r.body.idea),element('p',r.result.prompt))
+  const controls=element('div','');controls.className='row'
+  const open=button('Open',()=>{
+   if(busy)return report('Wait for the current rewrite to finish first.')
+   restore(r.body);show(r.body,r.result);stash({...r,start:Date.now()})
+   report('');$('output').scrollIntoView({block:'center'})
+  })
+  const copy=button('Copy',async()=>{
+   try{await navigator.clipboard.writeText(r.result.prompt);copy.textContent='Copied ✓'}
+   catch{open.click();$('prompt').select()}
+  })
+  const remove=button('Delete',()=>{
+   if(!confirm('Delete this saved prompt from this browser?'))return
+   if(current?.prompt===r.result.prompt&&!busy)stash(null)
+   storeRows(saved().filter(x=>x.key!==r.key))
+  })
+  controls.append(open,copy,remove);card.append(controls);root.append(card)
+ }
+}
+
+async function run(body,recover){
  if(busy)return
  if(!body.characters.length)return report('Pick someone first.')
  if(!body.idea.trim())return report('Give Emonad an idea first.')
  busy=true;report('');$('form').querySelector('fieldset').disabled=true
  $('output').hidden=true;$('empty').hidden=true
- const lines=['Emonad is thinking…','Trying to look inspired…','Still typing. Tragically.']
- let i=0;$('loading').textContent=lines[0]
- const timer=setInterval(()=>{if($('loading'))$('loading').textContent=lines[++i%3]},2800)
+ const task=recover||{body,requestId:crypto.randomUUID(),start:Date.now()}
+ stash(task)
+ const tick=()=>{
+  const elapsed=Math.max(0,Math.floor((Date.now()-task.start)/1000))
+  if($('loading'))$('loading').textContent=(recover?'Reconnecting to your rewrite':elapsed<10?'Emonad is thinking':'Still working on it')+'… '+elapsed+'s'
+ }
+ tick()
+ const timer=setInterval(tick,1000)
  if(innerWidth<781)$('loading').scrollIntoView({block:'center'})
  try{
-  const result=await api('rewrite',body)
-  previous=body;quota(result.usage)
-  $('prompt').value=result.prompt;$('copy').textContent='Copy'
-  $('neg').hidden=!result.negative_prompt;$('negative').textContent=result.negative_prompt;$('notes').textContent=result.notes
-  renderRefs($('refs'),result.refs.map(f=>f.id))
-  $('output').hidden=false;$('prompt').focus({preventScroll:true})
-  if(innerWidth<781)$('output').scrollIntoView({block:'start'})
+  const requestId=task.requestId
+  let result
+  try{result=await api(recover?'resume':'rewrite',recover?{requestId}:{...body,requestId})}
+  catch(err){
+   if(err.status||!studio)throw err
+   result=await api('resume',{requestId})
+  }
+  if(!studio)return
+  quota(result.usage)
+  show(body,result)
+  stash({...task,result})
  }catch(err){
   if(studio){
-   $('output').hidden=!previous;$('empty').hidden=!!previous;report(err.message)
+   if(err.status)stash({body,start:Date.now()})
+   $('output').hidden=true;$('empty').hidden=false;report(err.status?err.message:'Connection lost. Refresh to reconnect to this rewrite.')
    api('session').then(s=>quota(s.usage)).catch(()=>{})
   }
  }finally{
@@ -188,7 +318,7 @@ async function init(){
  const s=await api('session')
  studio=s;$('gate').hidden=true;$('studio').innerHTML=s.html;$('studio').hidden=false
  quota(s.usage)
- $('privacy').textContent='Prompts are sent to Fortytwo to be rewritten and '+(s.saved?'saved for 30 days to improve Emonad.':'are not stored by us.')
+ $('privacy').textContent='Prompts are sent to Fortytwo to be rewritten and '+(s.saved?'saved for 30 days to improve Emonad.':'are not stored in our database.')+' This tab keeps your last rewrite for 10 minutes to recover after refresh.'
  const sheets=element('details','')
  sheets.id='castFiles'
  const rows=element('div','');rows.id='castRows'
@@ -213,7 +343,7 @@ async function init(){
   try{await navigator.clipboard.writeText($('prompt').value);$('copy').textContent='Copied ✓'}
   catch{$('prompt').select();$('copy').textContent='Selected'}
  }
- $('edit').onclick=()=>{$('idea').focus();$('idea').scrollIntoView({block:'center'})}
+ $('edit').onclick=()=>{restore(previous);$('idea').focus();$('idea').scrollIntoView({block:'center'})}
  $('again').onclick=()=>run(previous)
  if(s.admin){
   const script=element('script',s.admin);document.head.append(script)
@@ -225,6 +355,14 @@ async function init(){
  await Promise.all(s.characters.map(async c=>{$(c.id).querySelector('img').src=await api('refs/'+c.id+'/primary',null,true)}))
  renderRefs($('castRows'),selected)
  $('rewrite').disabled=false
+ setupGallery()
+ let task
+ try{task=JSON.parse(sessionStorage.getItem(draftKey()))}catch{}
+ if(task&&Date.now()-task.start<600000){
+  restore(task.body)
+  if(task.result)show(task.body,task.result)
+  else if(task.requestId)run(task.body,task)
+ }else stash(null)
 }
 $('logout').onclick=()=>{clear();Clerk.signOut({redirectUrl:location.origin+'/prompter'})}
 $('login').onclick=()=>Clerk.openSignIn({afterSignInUrl:'/prompter',afterSignUpUrl:'/prompter',forceRedirectUrl:'/prompter'})
