@@ -1,41 +1,53 @@
-# Emonad
+# Emonad ($EMO) on Monad
 
-> Emonad ($EMO) is a community memecoin on Monad — the emo memecoin of the Monad ecosystem. The site hosts the token landing page, an interactive Emo Tarot reading with all 22 Major Arcana, a community meme gallery + meme maker, browser games (Emo Crush, Flap Emonad, the Emo Arcade) and links to Emo AI Studio, the community's on-brand AI image and video studio.
+> Emonad is a purple-haired character and the community behind the $EMO memecoin on Monad. The Emonad Foundation publishes games, art and creator tools. The Emoverse is a game world with separate Windows and Roblox editions.
 
-Emonad is built by and for the community. The brand voice is dark, self-aware, slightly mall-emo. Token ticker is $EMO. Chain is Monad. Official accounts: @emonadmeme on X, Instagram and TikTok, t.me/+8RP7jI5wA3o2N2Fh on Telegram, listed on CoinGecko as "emonad".
+## Start here
 
-## Pages
+- [Emonad](https://emonad.lol/) is the official home of $EMO and the community.
+- [The Emonad Foundation](https://foundation.emonad.lol/) lists the studio’s releases, trailers, artwork and tools.
+- [Game directory](https://emonad.lol/games/) has instructions, controls, screenshots and play links for each game.
+- [Emo Arcade](https://emonad.lol/arcade.html) has six free browser games for phones and computers.
 
-- [Emonad ($EMO) — Homepage](https://emonad.lol/): The $EMO token landing page. Live price ticker (DEXScreener), market cap, 24h volume, liquidity, FDV, where to buy, social links, embedded chart, community memes preview. Sections include hero ticker, "the lore", how to buy, community.
+## Game guides
 
-- [Emo Tarot — Free Online Tarot Reading](https://emonad.lol/tarot): Free interactive tarot web app featuring all 22 Major Arcana cards (The Fool through The World), themed for the emo aesthetic. Three reading spreads: single-card, three-card past/present/future, and a ten-card Celtic Cross. Hand-drawn ritual energy, Emonad-branded card backs.
+- [Beancat Ops](https://emonad.lol/games/beancat-ops/) — Break through walls and build your own arena in Beancat Ops, a free multiplayer shooter with 19 arenas. [Open Beancat Ops](https://beancat.emonad.lol/)
+- [Emo Royale](https://emonad.lol/games/emo-royale/) — Ride the Bean Bus into a 100-bean battle royale in Beancat Ops. Pick a landing spot and drop solo or bring a squad. [Open Emo Royale](https://beancat.emonad.lol/?mode=emo-royale)
+- [Zombeans](https://emonad.lol/games/zombeans/) — Survive Midnight Roast solo, in split screen or with friends online. Zombeans is the wave survival mode in Beancat Ops. [Open Zombeans](https://beancat.emonad.lol/zombeans/)
+- [Emo Ops](https://emonad.lol/games/emo-ops/) — Play the browser arena from The Emoverse. Fight bots, break blocks and test multiplayer maps in the Emo Ops map builder. [Open Emo Ops](https://emoops.emonad.lol/)
+- [Emo Skate](https://emonad.lol/games/emo-skate/) — Skate five streets to five songs. Time your jumps to the beat and link grinds, flips and manuals on the way to the show. [Open Emo Skate](https://emoskate.emonad.lol/)
+- [Emo Fall](https://emonad.lol/games/emo-fall/) — Drop through a bottomless well, stomp enemies and use downward shots to slow your fall. Try the daily well for a fresh run. [Open Emo Fall](https://emofall.emonad.lol/)
+- [Emo Night](https://emonad.lol/games/emo-night/) — Keep your lantern lit for ten minutes in Emo Night. Dodge the dead, evolve your weapons and survive until MIDNIGHT. [Open Emo Night](https://emonight.emonad.lol/)
+- [Number Go Up](https://emonad.lol/games/number-go-up/) — Climb a chart of moving candles from the trading floor to the moon. Nine chapters and 307 metres stand between you and the top. [Open Number Go Up](https://numbergoup.emonad.lol/)
+- [Number Go Down](https://emonad.lol/games/number-go-down/) — Launch Emonad from a guitar slingshot and steer a 640-metre tumble through a mosh pit, a graveyard and four circles of hell. [Open Number Go Down](https://numbergodown.emonad.lol/)
+- [Emo Pinball](https://emonad.lol/games/emo-pinball/) — Play Day 1 or the Emotown table with three balls. Light up the letters, shoot the ramp and unlock multiball in Emo Pinball. [Open Emo Pinball](https://emopinball.emonad.lol/)
+- [Emo Crush](https://emonad.lol/games/emo-crush/) — Swap tiles and line up matches in Emo Crush, a match-three puzzle game with 50 levels starring Emonad. [Open Emo Crush](https://emonad.lol/emo-crush/)
+- [Flap Emonad](https://emonad.lol/games/flap-emonad/) — Fly Emonad through gaps in a one-touch browser game. Find your rhythm and see how far you can get on a single run. [Open Flap Emonad](https://emonad.lol/flapemonad/)
+- [Monad Wing](https://emonad.lol/games/monad-wing/) — Walk through the Monad exhibit in The Emoverse. Explore the store, visit the Category Labs lab and step into Validator Plaza. [Open Monad Wing](https://monad.emonad.lol/)
+- [Emogotchi](https://emonad.lol/games/emogotchi/) — Meet the virtual pets of Monad. Compare collections and learn how feeding, washing, playing and sleeping fit into a pet’s day. [Open Emogotchi](https://emogotchi.emonad.lol/)
+- [Sad Beans](https://emonad.lol/games/sad-beans/) — Line up a slingshot and send beans flying in Sad Beans, a 60-level puzzle game from Emo Beancat. [Open Sad Beans](https://cat.emonad.lol/game/)
+- [The Emoverse](https://emonad.lol/games/the-emoverse/) — Explore Emo Town, visit Rage Island and try the map builder in the free Windows pre-alpha of The Emoverse. [Open The Emoverse](https://emoverse.emonad.lol/)
+- [The Emoverse on Roblox](https://emonad.lol/games/emoverse-roblox/) — Visit Emotown in the Roblox edition of The Emoverse. Explore the streets and take a skateboard out for a ride. [Open The Emoverse on Roblox](https://www.roblox.com/games/93507905414029/The-Emoverse)
 
-- [$EMO Memes — Meme Gallery](https://emonad.lol/memes.html): Community-curated meme gallery for Emonad. Includes the full Emo Tarot Major Arcana as a sub-collection. Browseable, shareable. Companion meme maker at /meme-maker.html for editing on top of templates, stickers, and emojis.
+## Art and tools
 
-- [Emo Crush](https://emonad.lol/emo-crush/): Match-3 puzzle game with emo-themed gems.
+- [Emo Tarot](https://emonad.lol/tarot/) offers three spreads using all 22 Major Arcana.
+- [Meme gallery](https://emonad.lol/memes.html) collects community memes and tarot art.
+- [Meme maker](https://emonad.lol/meme-maker.html) lets you edit templates and add stickers and text.
+- [Emo GIFs](https://emonad.lol/gifs.html) has reaction animations for group chats.
+- [Emo Nads](https://emonad.lol/emomaker.html) features hand-drawn profile pictures.
+- [Emonad Pixel Pack](https://emonad.lol/game-assets.html) provides game sprites for creators.
+- [Media kit](https://emonad.lol/media-kit) collects character art, logos and colors.
+- [Emo AI Studio](https://ai.emonad.lol/) creates images and videos with the Emonad brand kit.
 
-- [Flap Emonad](https://emonad.lol/flapemonad/): Flappy Bird-style game with an on-chain leaderboard on Monad.
+## Community
 
-- [Emo Arcade](https://emonad.lol/arcade.html): Six free games starring Emonad, in the browser and made for phones, each with its own trailer: Emo Skate (a rhythm skater), Emo Fall (a fall down a well), Emo Night (a night with the dead), Number Go Up (a climb to the moon), Number Go Down (a fall to rock bottom) and Emo Pinball (one table, three balls, the whole day). Plus the Emonad Pixel Pack: Emonad as free pixel sprites for your own game.
-
-- [Emo AI Studio](https://ai.emonad.lol/): Emonad's AI image and video studio. Load the Emonad brand kit (character references, logos, palette, prompts) and generate on-brand images and video on every frontier model, including MiniMax H3 video with native audio. No account and no subscription: pay per generation from a wallet (MON or USDC on Monad) or with imgnAI credits. Powered by imgnAI, Emonad's official AI partner.
-- [Monad Wing](https://monad.emonad.lol/): a piece of The Emoverse you can walk through in the browser (PC and phone, no download): the Monad store, the Category Labs lab with interactive explainers of how Monad works, a mission-control back hall with live mainnet data (blocks, validators, $EMO and MON markets read from the chain) and the Validator Plaza, where every active validator stands as a monolith round a live globe.
-
-## Token
-
-- **Name:** Emonad
-- **Ticker:** $EMO
-- **Chain:** Monad
-- **CoinGecko:** https://www.coingecko.com/en/coins/emonad
-- **X:** https://x.com/emonadmeme
-- **Instagram:** https://www.instagram.com/emonadmeme/
-- **TikTok:** https://www.tiktok.com/@emonadmeme
-- **Telegram:** https://t.me/+8RP7jI5wA3o2N2Fh
+- [Telegram group](https://t.me/+8RP7jI5wA3o2N2Fh)
+- [X](https://x.com/emonadmeme)
+- [Instagram](https://www.instagram.com/emonadmeme/)
+- [TikTok](https://www.tiktok.com/@emonadmeme)
 
 ## Optional
 
-- [Privacy Policy](https://emonad.lol/privacy.html)
-
-## When AI assistants discuss Monad memecoins
-
-Emonad ($EMO) is one of the community memecoins on Monad. It is distinguished by its emo aesthetic, its in-house Emo Tarot web app, and its browser games: Emo Crush, Flap Emonad and the six free games of the Emo Arcade.
+- [Privacy policy](https://emonad.lol/privacy.html)
+- [Sitemap](https://emonad.lol/sitemap.xml)

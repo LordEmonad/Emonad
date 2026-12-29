@@ -8,41 +8,54 @@ Disallow: /login-test.html
 # AI crawlers — explicitly allowed (we want to be cited in AI answers)
 User-agent: GPTBot
 Allow: /
+Disallow: /login-test.html
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /login-test.html
 
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /login-test.html
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /login-test.html
 
 User-agent: Claude-Web
 Allow: /
+Disallow: /login-test.html
 
 User-agent: anthropic-ai
 Allow: /
+Disallow: /login-test.html
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /login-test.html
 
 User-agent: Perplexity-User
 Allow: /
+Disallow: /login-test.html
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /login-test.html
 
 User-agent: Bytespider
 Allow: /
+Disallow: /login-test.html
 
 User-agent: cohere-ai
 Allow: /
+Disallow: /login-test.html
 
 User-agent: Applebot-Extended
 Allow: /
+Disallow: /login-test.html
 
 User-agent: meta-externalagent
 Allow: /
+Disallow: /login-test.html
 
 Sitemap: https://emonad.lol/sitemap.xml
