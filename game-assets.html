@@ -450,7 +450,7 @@
       <a href="#use">The pack</a>
       <a href="#animations" id="navAnims">All animations</a>
     </div>
-    <a href="game-assets/emonad-sprites.zip" class="nav-cta" download>Download</a>
+    <a href="https://vpl.emonad.lol/files/pixel-pack.zip" class="nav-cta" download>Download</a>
     <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">🌙</button>
     <button class="nav-menu" id="navMenu" aria-label="Menu" aria-expanded="false"><i></i></button>
   </div>
@@ -469,9 +469,9 @@
     <div class="hero-aura" aria-hidden="true"></div>
     <span class="badge"><span class="dot"></span> Free pixel art for your games · by Emonad</span>
     <h1>Emonad Pixel Pack</h1>
-    <p class="lead">Emonad as a pixel character for your game. <strong>179 animations</strong>: idle, walk, run, combat, traversal, swimming, four guns. Three PNG sheets and one JSON file. Free.</p>
+    <p class="lead">Emonad as a pixel character for your game. <strong>179 animations</strong> across three sprite sheets and one JSON file. Free under the <a href="https://vpl.emonad.lol/#license" style="text-decoration:underline">Viral Public License</a>.</p>
     <div class="hero-actions">
-      <a href="game-assets/emonad-sprites.zip" class="btn-primary" download>Download the Pixel Pack</a>
+      <a href="https://vpl.emonad.lol/files/pixel-pack.zip" class="btn-primary" download>Download the Pixel Pack</a>
       <a href="#trailer" class="btn-outline" id="heroWatch">▶ Watch the trailer</a>
       <a href="#animations" class="btn-outline" id="heroAnims">All 179 animations</a>
     </div>
@@ -527,7 +527,7 @@
         </div>
       </div>
       <ol class="vibe-steps">
-        <li><b>Download the pack</b> and unzip it into your project, so <code>emonad-sprites/</code> sits next to your code.</li>
+        <li><b>Download the pack</b> and extract its contents into a folder named <code>emonad-sprites/</code> next to your code.</li>
         <li><b>Paste the prompt below</b> into your AI, then tell it what game you want ("a platformer where Emonad runs across rooftops", "a top-down shooter in a graveyard").</li>
         <li><b>Point it at <code>emonad-sprites/README.md</code></b> if it asks for more: every row, every rule, the same words as this page.</li>
       </ol>
@@ -539,7 +539,7 @@ The pack:
 - Every sheet is a grid of 76x78 px cells, 8 cells across. Frame index = row * 8 + column.
 - actions.json lists every animation: { name, sheet ("base" | "actions" | "weapons"), row, frames, fps, loop }. 179 animations. Load this file and build the animations from it; never hard-code rows.
 - Names: "&lt;action&gt;-&lt;dir&gt;", dir is right | left | down | up. Left and right are drawn separately: use the -left row, do not mirror -right. "-down"/"-up" rows face the camera / away from it, for top-down games.
-- Actions: idle, walk, run, jump (6 frames: 0 prep, 1 launch, 2 rise, 3 apex, 4 fall, 5 land; pick the frame from the vertical velocity), flip, crouch, crawl, slide, roll, dash, punch, kick, throw, block, pickup, push, hang, mantle, wallslide, swim, sit, hurt, death, climb, celebrate, interact, swing (bat); guns: <gun>-aim, -shoot, -reload, -walk, -crouchshoot, -aimup, -airshoot, -hurt.
+- Actions: idle, walk, run, jump (6 frames: 0 prep, 1 launch, 2 rise, 3 apex, 4 fall, 5 land; pick the frame from the vertical velocity), flip, crouch, crawl, slide, roll, dash, punch, kick, throw, block, pickup, push, hang, mantle, wallslide, swim, sit, hurt, death, climb, celebrate, interact, swing (bat); guns: &lt;gun&gt;-aim, -shoot, -reload, -walk, -crouchshoot, -aimup, -airshoot, -hurt.
 - The feet are on cell row 63; put cell row 64 on the floor and every grounded animation lands on it. Airborne rows carry no offset.
 - loop:false animations play once and hold the last frame (death ends lying flat).
 - Draw whole cells with nearest-neighbour filtering at a whole-number scale (2x, 3x or 4x); never smooth, never scale fractionally.
@@ -592,14 +592,14 @@ function draw(ctx, name, t, x, y, scale = 3) {
           <tr><td>sprite sheet weapons.png</td><td>Pistol, rifle, shotgun, rocket launcher, bat. 94 rows.</td></tr>
           <tr><td>actions.json</td><td>Every animation: sheet, row, frames, fps, loop.</td></tr>
           <tr><td>frames/</td><td>Every frame as its own PNG, full cell.</td></tr>
-          <tr><td>README.md · LICENSE.txt</td><td>Row maps, the rules above, the licence.</td></tr>
+          <tr><td>README.md · VPL.txt</td><td>Row maps, the rules above, the licence.</td></tr>
         </table>
         <h3 style="margin-top:26px">The palette</h3>
         <p style="font-size:14px">Eight colours and transparency. Swap them and the whole set recolours.</p>
         <div class="swatches" id="swatches"></div>
         <details>
           <summary>Can I use this in a commercial game?</summary>
-          <p>Yes. Use, change and ship the sprites in your own games and projects, paid or free. Credit ("sprites by Emonad, emonad.lol") is appreciated, not required. Don't resell the files themselves as an asset pack, and don't claim them as your own drawings. The full text is in <code>LICENSE.txt</code>.</p>
+          <p>Yes. You can remix the sprites and sell what you make. Credit is optional. When you share the sprites or a project that uses them, include the full <a href="https://vpl.emonad.lol/#license">Viral Public License</a> and add no restrictions. The ZIP includes <a href="https://vpl.emonad.lol/VPL.txt">VPL.txt</a>.</p>
         </details>
         <details>
           <summary>Which engines does it work in?</summary>
@@ -644,7 +644,7 @@ function draw(ctx, name, t, x, y, scale = 3) {
     <a href="https://www.instagram.com/emonadmeme/" target="_blank" rel="noopener noreferrer">Instagram</a>
     <a href="https://www.tiktok.com/@emonadmeme" target="_blank" rel="noopener noreferrer">TikTok</a>
   </div>
-  <div class="footer-mark">© Emonad · free to use in your games</div>
+  <div class="footer-mark">Emonad · <a href="https://vpl.emonad.lol/#license">Viral Public License</a></div>
 </footer>
 <div class="toast" id="toast">copied</div>
 
