@@ -1,17 +1,27 @@
-# emonad
+# Emonad ($EMO)
 
-The $EMO / Emonad memecoin site. Lives at [emonad.lol](https://emonad.lol).
+Emonad is the purple-haired character behind $EMO on Monad. This repository powers [emonad.lol](https://emonad.lol/), home to browser games, art, reaction GIFs and creative tools from [The Emonad Foundation](https://foundation.emonad.lol/).
 
-## Pages
+## Games
 
-- **emo** — token landing page with live price ticker, lore, how to buy, games, and community links
-- **memes** — emonad meme gallery, categorized and tagged, with copy / download / edit-with-meme-maker buttons
-- **meme maker** — make memes on top of templates, stickers, and emojis; export as PNG or GIF
-- **tarot** — emo tarot reader with all 22 Major Arcana; single-card, past/present/future, and 10-card Celtic Cross spreads
-- **emo crush** — match-3 puzzle game with six emotion-themed gems (happy, sad, angry, shocked, love, cool)
-- **flap emonad** — flappy bird-style game with on-chain leaderboard on Monad
-- **profile** — public XP / levels profile page for each X-linked account
-- **privacy** — privacy policy for the Emo Meme Picker browser extension
+[Browse all 17 game guides](https://emonad.lol/games/) for screenshots, controls and direct play links.
+
+| Pick a game | What to expect |
+| --- | --- |
+| [Emo Arcade](https://emonad.lol/arcade.html) | Six browser games for phones and computers, including [Emo Skate](https://emoskate.emonad.lol/) and [Emo Pinball](https://emopinball.emonad.lol/) |
+| [Beancat Ops](https://emonad.lol/games/beancat-ops/) | Multiplayer arenas, the [Emo Royale](https://emonad.lol/games/emo-royale/) battle bus and [Zombeans](https://emonad.lol/games/zombeans/) survival |
+| [Emo Crush](https://emonad.lol/emo-crush/) and [Flap Emonad](https://emonad.lol/flapemonad/) | Match emotion gems or fly through gaps with a tap |
+| [The Emoverse](https://emoverse.emonad.lol/) | A free Windows pre-alpha with local split screen and a map builder. The [Roblox edition](https://emonad.lol/games/emoverse-roblox/) has its own guide. |
+| [Emogotchi](https://emonad.lol/games/emogotchi/) | Meet the virtual pet collections and learn how to care for a pet |
+
+## Make something with Emonad
+
+- [Pixel Pack](https://emonad.lol/game-assets.html) and [media kit](https://emonad.lol/media-kit) for sprites, logos and character art. See the [VPL page](https://vpl.emonad.lol/) for usage terms.
+- [Meme gallery](https://emonad.lol/memes.html), [meme maker](https://emonad.lol/meme-maker.html) and [reaction GIFs](https://emonad.lol/gifs.html) for finding, making and sharing reactions.
+- [Emo Nads](https://emonad.lol/emomaker.html) for profile art and [Emo Tarot](https://emonad.lol/tarot/) for three ways to read the 22 Major Arcana.
+- [Emo AI Studio](https://ai.emonad.lol/) for image and video generation with Emonad references. Generation uses paid credits or a supported payment method.
+
+The main site includes the $EMO ticker, community links and XP profiles. Read the [privacy policy](https://emonad.lol/privacy.html) for the Emo Meme Picker extension.
 
 ## Token
 
