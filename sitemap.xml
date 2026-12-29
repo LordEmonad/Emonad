@@ -1,52 +1,33 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-
-  <url>
-    <loc>https://emonad.lol/</loc>
-    <lastmod>2026-05-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-    <image:image>
-      <image:loc>https://emonad.lol/og-image.jpg</image:loc>
-      <image:title>Emonad ($EMO) — Emo Memecoin on Monad</image:title>
-    </image:image>
-  </url>
-
-  <url>
-    <loc>https://emonad.lol/tarot</loc>
-    <lastmod>2026-05-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-    <image:image>
-      <image:loc>https://emonad.lol/tarot/og.jpg</image:loc>
-      <image:title>Emo Tarot — Free Online Tarot Reading</image:title>
-    </image:image>
-  </url>
-
-  <url>
-    <loc>https://emonad.lol/memes.html</loc>
-    <lastmod>2026-05-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://emonad.lol/og-image.jpg</image:loc>
-      <image:title>$EMO Memes — Emonad Meme Gallery</image:title>
-    </image:image>
-  </url>
-
-  <url>
-    <loc>https://emonad.lol/profile.html</loc>
-    <lastmod>2026-05-08</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.5</priority>
-  </url>
-
-  <url>
-    <loc>https://emonad.lol/privacy.html</loc>
-    <lastmod>2026-05-08</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.2</priority>
-  </url>
-
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url><loc>https://emonad.lol/</loc><image:image><image:loc>https://emonad.lol/og-emoverse.jpg</image:loc></image:image></url>
+  <url><loc>https://emonad.lol/tarot/</loc><image:image><image:loc>https://emonad.lol/tarot/og.jpg</image:loc></image:image></url>
+  <url><loc>https://emonad.lol/memes.html</loc></url>
+  <url><loc>https://emonad.lol/privacy.html</loc></url>
+  <url><loc>https://emonad.lol/arcade.html</loc><image:image><image:loc>https://emonad.lol/og-arcade.jpg</image:loc></image:image></url>
+  <url><loc>https://emonad.lol/game-assets.html</loc><image:image><image:loc>https://emonad.lol/og-game-assets.jpg?v=3</image:loc></image:image></url>
+  <url><loc>https://emonad.lol/media-kit</loc><image:image><image:loc>https://emonad.lol/og-media-kit.jpg</image:loc></image:image></url>
+  <url><loc>https://emonad.lol/gifs.html</loc><image:image><image:loc>https://emonad.lol/templates/gifs/1.gif</image:loc></image:image><image:image><image:loc>https://emonad.lol/templates/gifs/2.gif</image:loc></image:image><image:image><image:loc>https://emonad.lol/templates/gifs/3.gif</image:loc></image:image><image:image><image:loc>https://emonad.lol/templates/gifs/3d-smoking.gif</image:loc></image:image><image:image><image:loc>https://emonad.lol/templates/gifs/4.gif</image:loc></image:image><image:image><image:loc>https://emonad.lol/templates/gifs/aiming-bow-and-arrow-1.gif</image:loc></image:image><image:image><image:loc>https://emonad.lol/templates/gifs/aiming-bow-and-arrow.gif</image:loc></image:image><image:image><image:loc>https://emonad.lol/templates/gifs/animation-sticker.gif</image:loc></image:image><image:image><image:loc>https://emonad.lol/templates/gifs/animation-ugh.gif</image:loc></image:image><image:image><image:loc>https://emonad.lol/templates/gifs/cat-feels.gif</image:loc></image:image><image:image><image:loc>https://emonad.lol/templates/gifs/cry-crying.gif</image:loc></image:image><image:image><image:loc>https://emonad.lol/templates/gifs/dog-feels.gif</image:loc></image:image><image:image><image:loc>https://emonad.lol/templates/gifs/emo-pats.gif</image:loc></image:image><image:image><image:loc>https://emonad.lol/templates/gifs/emonad.gif</image:loc></image:image><image:image><image:loc>https://emonad.lol/templates/gifs/feels-rock-band.gif</image:loc></image:image><image:image><image:loc>https://emonad.lol/templates/gifs/fight-feels.gif</image:loc></image:image><image:image><image:loc>https://emonad.lol/templates/gifs/fly-plane.gif</image:loc></image:image><image:image><image:loc>https://emonad.lol/templates/gifs/for-you-crypto.gif</image:loc></image:image><image:image><image:loc>https://emonad.lol/templates/gifs/happy-mood.gif</image:loc></image:image><image:image><image:loc>https://emonad.lol/templates/gifs/love-letter-valentines.gif</image:loc></image:image><image:image><image:loc>https://emonad.lol/templates/gifs/money-feels.gif</image:loc></image:image><image:image><image:loc>https://emonad.lol/templates/gifs/mood-cooking.gif</image:loc></image:image><image:image><image:loc>https://emonad.lol/templates/gifs/mood-feels-1.gif</image:loc></image:image><image:image><image:loc>https://emonad.lol/templates/gifs/mood-feels.gif</image:loc></image:image><image:image><image:loc>https://emonad.lol/templates/gifs/mood-rage-1.gif</image:loc></image:image><image:image><image:loc>https://emonad.lol/templates/gifs/mood-rage.gif</image:loc></image:image><image:image><image:loc>https://emonad.lol/templates/gifs/on-fire-running.gif</image:loc></image:image><image:image><image:loc>https://emonad.lol/templates/gifs/pew-pew-animation.gif</image:loc></image:image><image:image><image:loc>https://emonad.lol/templates/gifs/pixel-feels.gif</image:loc></image:image><image:image><image:loc>https://emonad.lol/templates/gifs/red-carpet-camera.gif</image:loc></image:image><image:image><image:loc>https://emonad.lol/templates/gifs/sad-animation.gif</image:loc></image:image><image:image><image:loc>https://emonad.lol/templates/gifs/sad-fire.gif</image:loc></image:image><image:image><image:loc>https://emonad.lol/templates/gifs/sad-give-up.gif</image:loc></image:image><image:image><image:loc>https://emonad.lol/templates/gifs/sad-mood-1.gif</image:loc></image:image><image:image><image:loc>https://emonad.lol/templates/gifs/sad-mood-2.gif</image:loc></image:image><image:image><image:loc>https://emonad.lol/templates/gifs/sad-mood-3.gif</image:loc></image:image><image:image><image:loc>https://emonad.lol/templates/gifs/sad-mood-4.gif</image:loc></image:image><image:image><image:loc>https://emonad.lol/templates/gifs/sad-mood.gif</image:loc></image:image><image:image><image:loc>https://emonad.lol/templates/gifs/sad-olive-garden-1.gif</image:loc></image:image><image:image><image:loc>https://emonad.lol/templates/gifs/sad-olive-garden.gif</image:loc></image:image><image:image><image:loc>https://emonad.lol/templates/gifs/scared-emo-1.gif</image:loc></image:image><image:image><image:loc>https://emonad.lol/templates/gifs/scared-emo.gif</image:loc></image:image><image:image><image:loc>https://emonad.lol/templates/gifs/valentines-day-crypto.gif</image:loc></image:image><image:image><image:loc>https://emonad.lol/templates/gifs/valentines-day-kiss.gif</image:loc></image:image><image:image><image:loc>https://emonad.lol/templates/gifs/walk-emo.gif</image:loc></image:image><image:image><image:loc>https://emonad.lol/templates/gifs/work-feels.gif</image:loc></image:image></url>
+  <url><loc>https://emonad.lol/meme-maker.html</loc><image:image><image:loc>https://emonad.lol/og-meme-maker.png</image:loc></image:image></url>
+  <url><loc>https://emonad.lol/emomaker.html</loc></url>
+  <url><loc>https://emonad.lol/emo-crush/</loc></url>
+  <url><loc>https://emonad.lol/flapemonad/</loc></url>
+  <url><loc>https://emonad.lol/games/</loc></url>
+  <url><loc>https://emonad.lol/games/beancat-ops/</loc><image:image><image:loc>https://emonad.lol/games/art/beancat-ops.jpg</image:loc></image:image></url>
+  <url><loc>https://emonad.lol/games/emo-royale/</loc><image:image><image:loc>https://emonad.lol/games/art/emo-royale.jpg</image:loc></image:image></url>
+  <url><loc>https://emonad.lol/games/zombeans/</loc><image:image><image:loc>https://emonad.lol/games/art/zombeans.jpg</image:loc></image:image></url>
+  <url><loc>https://emonad.lol/games/emo-ops/</loc><image:image><image:loc>https://emonad.lol/games/art/emo-ops.webp</image:loc></image:image></url>
+  <url><loc>https://emonad.lol/games/emo-skate/</loc><image:image><image:loc>https://emonad.lol/games/art/emo-skate.webp</image:loc></image:image></url>
+  <url><loc>https://emonad.lol/games/emo-fall/</loc><image:image><image:loc>https://emonad.lol/games/art/emo-fall.webp</image:loc></image:image></url>
+  <url><loc>https://emonad.lol/games/emo-night/</loc><image:image><image:loc>https://emonad.lol/games/art/emo-night.webp</image:loc></image:image></url>
+  <url><loc>https://emonad.lol/games/number-go-up/</loc><image:image><image:loc>https://emonad.lol/games/art/number-go-up.webp</image:loc></image:image></url>
+  <url><loc>https://emonad.lol/games/number-go-down/</loc><image:image><image:loc>https://emonad.lol/games/art/number-go-down.webp</image:loc></image:image></url>
+  <url><loc>https://emonad.lol/games/emo-pinball/</loc><image:image><image:loc>https://emonad.lol/games/art/emo-pinball.webp</image:loc></image:image></url>
+  <url><loc>https://emonad.lol/games/emo-crush/</loc><image:image><image:loc>https://emonad.lol/games/art/emo-crush.jpg</image:loc></image:image></url>
+  <url><loc>https://emonad.lol/games/flap-emonad/</loc><image:image><image:loc>https://emonad.lol/games/art/flap-emonad.webp</image:loc></image:image></url>
+  <url><loc>https://emonad.lol/games/monad-wing/</loc><image:image><image:loc>https://emonad.lol/games/art/monad-wing.webp</image:loc></image:image></url>
+  <url><loc>https://emonad.lol/games/emogotchi/</loc><image:image><image:loc>https://emonad.lol/games/art/emogotchi.webp</image:loc></image:image></url>
+  <url><loc>https://emonad.lol/games/sad-beans/</loc></url>
+  <url><loc>https://emonad.lol/games/the-emoverse/</loc><image:image><image:loc>https://emonad.lol/games/art/the-emoverse.jpg</image:loc></image:image></url>
+  <url><loc>https://emonad.lol/games/emoverse-roblox/</loc><image:image><image:loc>https://emonad.lol/games/art/emoverse-roblox.webp</image:loc></image:image></url>
 </urlset>

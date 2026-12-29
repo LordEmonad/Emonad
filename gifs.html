@@ -10,11 +10,11 @@
 </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-  <title>$EMO GIFs — Emonad</title>
-  <meta name="description" content="Official Emonad ($EMO) GIFs. Download and share.">
-  <link rel="canonical" href="https://emonad.lol/gifs.html">
-  <meta property="og:title" content="$EMO GIFs — Emonad">
-  <meta property="og:description" content="Official Emonad GIFs.">
+  <title>Emo GIFs &amp; Reaction Animations | Emonad</title>
+  <meta name="description" content="Browse Emonad reaction GIFs, from crying and cat pats to playing in a rock band. Open a GIF to download it or share it with friends.">
+
+  <meta property="og:title" content="Emo GIFs &amp; Reaction Animations | Emonad">
+  <meta property="og:description" content="Browse Emonad reaction GIFs, from crying and cat pats to playing in a rock band. Open a GIF to download it or share it with friends.">
   <meta property="og:image" content="https://emonad.lol/og-emoverse.jpg">
   <meta property="og:url" content="https://emonad.lol/gifs.html">
   <meta name="twitter:card" content="summary_large_image">
@@ -147,10 +147,15 @@
       text-decoration: none; font-weight: 700; font-size: 13px;
     }
   </style>
+
+<link rel="canonical" href="https://emonad.lol/gifs.html">
+<meta name="twitter:description" content="Browse Emonad reaction GIFs, from crying and cat pats to playing in a rock band. Open a GIF to download it or share it with friends.">
+<meta name="twitter:title" content="Emo GIFs &amp; Reaction Animations | Emonad">
+<meta name="robots" content="index,follow,max-image-preview:large">
 </head>
 <body>
   <div class="top-bar glass-bar">
-    <a href="emo.html" class="back-btn" aria-label="Back to main site">
+    <a href="/" class="back-btn" aria-label="Back to main site">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
       $EMO
     </a>
@@ -171,7 +176,7 @@
   <div class="container">
     <div class="header">
       <h1 class="page-title">$EMO GIFs</h1>
-      <p>feelings, on loop.</p>
+      <p>Emonad reactions on loop. Open a GIF to save it or <a href="/meme-maker.html" style="color:inherit;text-decoration:underline">make a meme</a>.</p>
       <a class="giphy-link" href="https://giphy.com/emonad" target="_blank" rel="noopener noreferrer">Also on Giphy →</a>
     </div>
     <div class="gif-grid" id="gifGrid"></div>
@@ -232,12 +237,12 @@
         btn.setAttribute('aria-label', t.name || 'GIF');
         var thumb = document.createElement('img');
         thumb.src = thumbSrc;
-        thumb.alt = t.name || '';
+        thumb.alt = /[a-z]/i.test(t.name || '') ? 'Emonad • ' + t.name : 'Emonad reaction GIF';
         thumb.loading = 'lazy';
         btn.appendChild(thumb);
         btn.addEventListener('click', function() {
           img.src = src;
-          img.alt = t.name || '';
+          img.alt = thumb.alt;
           dl.href = src;
           dl.setAttribute('download', safeDownloadName(t.file));
           box.classList.add('open');
