@@ -43,7 +43,7 @@
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-  <link rel="preload" as="image" href="site%20banner.webp" type="image/webp">
+
   <script>
     try {
       var t = localStorage.getItem('theme') ||
@@ -1743,241 +1743,769 @@
 .hub-resources{display:flex;justify-content:center;gap:10px 17px;flex-wrap:wrap;margin:12px auto 3px;font-size:13px;z-index:3}
 .container .hub-resources a{pointer-events:auto;color:var(--accent);text-decoration:underline;text-underline-offset:4px;padding:6px}
 </style>
-</head>
-<body>
+<style>/* Local homepage concept */
+:root{--paper:#faf9ff;--paper2:#fff;--ink:#20192e;--muted:#625e74;--hair:#dfdbeb;--wash:#efe9ff;--primary:#7041d5;--tint:#d5c1fa;--spot:#dcc9ff78;--speck:#75568624;--shade:0 3px 0 #2810550d;--radius:18px}
+[data-theme="dark"]{--paper:#100f19;--paper2:#1b1926;--ink:#fbf9ff;--muted:#c2bed0;--hair:#373247;--wash:#33234c;--primary:#be9afa;--tint:#382763;--spot:#41237070;--speck:#edddff13;--shade:0 3px 0 #090711}
+html{scroll-padding-top:50px}
+body.home{padding:0 0 35px;margin:0;overflow-x:hidden;display:block;min-height:100dvh;font:500 16px/1.5 'Space Grotesk',Arial,sans-serif;color:var(--ink);background:radial-gradient(ellipse 55% 500px at 78% 180px,var(--spot),transparent),radial-gradient(circle,var(--speck) 1px,transparent 1.3px) 0 0/26px 26px,var(--paper);text-align:left}
+body.home:before,body.home:after{display:none}
+.home a{text-decoration:none;color:inherit}
+.home button,.home a{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.home a:focus-visible,.home button:focus-visible{outline:3px solid var(--primary);outline-offset:4px}
+.home svg{flex-shrink:0}
+.home h1,.home h2,.home h3,.home p{margin:0;text-align:left}
+.home #scrollHint{display:none!important}
+.home .ticker-logo{background:transparent;width:20px;height:20px;box-shadow:none}
+.home #tileCanvas{opacity:.5;z-index:0}
+.home #fly-zone{position:relative;z-index:0;pointer-events:none}
+.home .flying-emonad{top:41%;width:112px;height:112px}
+.home .flying-emonad img{width:100%;height:auto}
+.home .bound{max-width:1140px;width:92%;margin:auto;position:relative;z-index:1;pointer-events:none}
+.home .bound a,.home .bound button,.home .bound [role=button],.home .words,.home .collage,.home .hd,.home .resources,.home .coin,.home nav{pointer-events:auto}
+.home .topbar,.home .topbar nav,.home .headops,.home .homebrand,.home .topbar a,.home .brow,.home .start,.home .start a,.home .hd,.home h2,.home .hd a,.home .cardcopy strong,.home .tool-label,.home .linkrow,.home .linkrow div,.home .venues,.home .resources a,.home .endrow,.home .venues a,.home .coinbar{display:flex;align-items:center}
+.home .homebrand{font-size:26px;letter-spacing:-1.55px;gap:7px;font-weight:750}
+.home .homebrand img{object-fit:contain;transform:rotate(-6deg)}
+.home .hd a:hover,.home .linkrow a:hover,.home .venues a:hover{color:var(--primary);text-decoration:underline;text-underline-offset:4px}
+.home .headops{gap:9px}
+.home .make,.home .launch,#menu{border-radius:11px;justify-content:center;line-height:1.1;gap:9px;border:1.5px solid var(--hair);font-weight:700;transition:transform .18s ease,box-shadow .18s ease;letter-spacing:-.38px;background:var(--paper2)}
+.home #menu{width:38px;height:38px;background:var(--paper2);color:var(--ink);padding:8px;display:none}
+#menu[aria-expanded=false] svg:last-child,#menu[aria-expanded=true] svg:first-child{display:none}
+.home .welcome{display:grid;grid-template-columns:41fr 59fr;gap:28px;align-items:center;padding:40px 0 56px}
+.home .words{position:relative}
+.home .brow{font-size:15px;line-height:1.3;gap:6px;color:var(--primary);font-weight:730;letter-spacing:-.34px}
+.home .brow svg{width:20px;height:20px}
+.home .brow span{color:var(--muted);font-weight:560}
+.home h1{font-size:clamp(76px,7.4vw,106px);letter-spacing:-.095em;line-height:1.04;margin:10px 0 18px -0.053em;font-weight:780;display:flex;align-items:flex-start;gap:.09em}
+.home .burst{width:.43em;display:block;margin-top:.073em;transform:rotate(13deg);color:#9256f4}
+.home .burst svg{display:block;width:100%;height:auto}
+.home .words p{max-width:395px;font-size:clamp(17px,1.45vw,20px);line-height:1.46;letter-spacing:-.54px;color:var(--muted);text-wrap:pretty}
+.home .start{gap:13px;margin-top:27px}
+.home .start a{height:51px;padding:0 22px;font-size:16px;box-shadow:0 3px 0 var(--hair);white-space:nowrap}
+.home .start a.launch{background:#7744dc;color:white;border-color:#6834c8;box-shadow:0 3px 0 #4a228b}
+.home .start a:hover{transform:translateY(-3px)}
+.home .start a:active{transform:translateY(1px)}
+.home .collage{position:relative;width:100%;transform:rotate(-3.2deg);isolation:isolate;margin:5px auto 0}
+.home .print{background:white;border-radius:18px;border:2px solid #352447;padding:7px;box-shadow:0 4px 0 #2d1a4b,0 13px 0 #be98ff,0 14px 0 2px #402462,0 24px 36px #53289818;overflow:hidden}
+.home .collage .header-image{width:100%;max-width:none;height:auto;display:block;aspect-ratio:3;object-fit:contain;filter:none;border:0;box-shadow:none;transform:none;animation:none;border-radius:10px}
+.home .tape{position:absolute;left:10%;top:-7%;width:23%;height:15%;background:repeating-linear-gradient(90deg,#b590f370 0 6px,#d4baff90 6px 12px),#c4a5ffc9;transform:rotate(-8deg);clip-path:polygon(0 0,100% 0,98% 12%,100% 23%,99% 41%,100% 55%,98% 72%,100% 100%,0 100%,2% 84%,0 71%,1% 54%,0 30%,1% 14%)}
+.home .petsticker{position:absolute;bottom:-22%;right:3%;width:14%;height:auto;transform:rotate(12deg);filter:drop-shadow(3px 0 white) drop-shadow(-3px 0 white) drop-shadow(0 -3px white) drop-shadow(0 3px white) drop-shadow(1px 4px 0 #24172b50)}
+.home .scribble{position:absolute;right:0;top:-27%;width:10%;color:var(--primary);transform:rotate(16deg)}
+.home .doodle{position:absolute;left:6%;bottom:-25%;color:var(--ink);transform:rotate(13deg)}
+.home .doodle svg:first-child{fill:#ffdc65;stroke-width:1.3}
+.home .doodle svg:last-child{position:absolute;top:-1px;right:-10px;fill:#ff8cda;stroke-width:1.7}
+.home .shelf{margin:10px 0 40px}
+.home .hd{justify-content:space-between;margin:0 0 18px}
+.home h2{gap:9px;font-size:29px;font-weight:740;letter-spacing:-1.45px;line-height:1.1}
+.home .hd h2 svg{color:var(--primary);stroke-width:1.95}
+.home .hd h2 svg:first-child:not(:last-child){fill:currentColor}
+.home .hd a{gap:7px;font-size:14px;letter-spacing:-.21px;font-weight:690;color:var(--primary);padding:5px 0}
+.home .panels,.home .tools,.home .games{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px;width:100%;max-width:none;padding:0;margin:0}
+.home .panel,.home .game-card,.home .tool,.home .resources,.home .coin{background:var(--paper2);border:1px solid var(--hair);border-radius:var(--radius);box-shadow:var(--shade);overflow:hidden;min-width:0}
+.home a.panel,.home a.game-card,.home a.tool{transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.home a.panel:hover,.home a.game-card:hover,.home a.tool:hover{transform:translateY(-4px);border-color:var(--primary);box-shadow:0 5px 0 var(--tint)}
+.home .panel .art,.home .tool .shot{width:100%;display:block;position:relative;overflow:hidden;aspect-ratio:1.94;background:#140e21}
+.home .art img,.home .shot img{display:block;width:100%;height:100%;object-fit:cover;transition:scale .45s ease}
+.home .art.studio{background:radial-gradient(ellipse at 50% 80%,#fff7c8,transparent),linear-gradient(120deg,#f8cf92,#ff976d 90%)}
+.home .art.studio img{position:absolute;top:15%;left:-3%;width:42%;height:auto;aspect-ratio:1;border:3px solid white;border-radius:10%;box-shadow:0 4px 13px #49201947;transform:rotate(-13deg)}
+.home .art.studio img:nth-child(2){left:28%;width:44%;top:9%;z-index:1;transform:rotate(3deg)}
+.home .art.studio img:nth-child(3){left:62%;transform:rotate(13deg)}
+.home .panel:hover .art img,.home .tool:hover .shot>img{scale:1.055}
+.home .art.pets{background:radial-gradient(ellipse at 50% 97%,#ffe7fd,#ffa8d6 63%,#f18ec8)}
+.home .art.pets:before{content:"";position:absolute;inset:0;background:radial-gradient(#fff7 1px,transparent 2px) 0 0/16px 16px}
+.home .art.pets img{position:absolute;width:39%;height:auto;bottom:-15%;left:3%;transform:rotate(-9deg);filter:drop-shadow(0 5px 0 #5b17402e)}
+.home .art.pets img:nth-child(2){width:47%;left:27%;z-index:1;bottom:-7%;transform:none}
+.home .art.pets img:nth-child(3){left:59%;transform:rotate(9deg)}
+.home .cardcopy{display:block;padding:16px 18px 18px}
+.home .cardcopy strong{justify-content:space-between;font-size:20px;letter-spacing:-.78px;font-weight:730}
+.home .cardcopy svg{color:var(--primary)}
+.home .cardcopy>span{display:block;font-size:14px;line-height:1.44;letter-spacing:-.19px;color:var(--muted);margin-top:4px}
+.home .games,.home .tools{grid-template-columns:repeat(3,minmax(0,1fr))}
+.home .games .game-card{display:flex;gap:14px;align-items:center;padding:13px;justify-content:flex-start;min-height:0;transform:none}
+.home .games .game-card:hover{transform:translateY(-3px)}
+.home .games .game-art{width:60px;height:60px;flex:none;border-radius:12px;overflow:hidden}
+.home .games .game-art img{height:100%;width:100%;object-fit:cover}
+.home .games .game-text{display:block;flex:auto;text-align:left;min-width:0}
+.home .games .game-name{font-size:17px;font-weight:740;letter-spacing:-.52px;display:block}
+.home .games .game-sub{display:block;font-size:13px;color:var(--muted);line-height:1.35;letter-spacing:-.1px;white-space:normal}
+.home .game-xp{position:static;color:var(--primary);background:var(--wash);padding:5px 9px;border-radius:9px;font-size:12px;margin:0 2px 0 auto;white-space:nowrap}
+.home .tool .shot{aspect-ratio:2.62}
+.home .shot>span{display:flex;gap:2%;align-items:center;position:absolute;left:4%;top:39%;width:45%}
+.home .shot>span img{width:80%;height:auto}
+.home .shot>span img:first-child{width:17%}
+.home .tool:first-child .shot{background:radial-gradient(ellipse at 0 100%,#371525,transparent 65%),#030c13}
+.home .tool:first-child .shot>img{margin-left:20%;object-fit:cover;mask-image:linear-gradient(90deg,transparent 20%,black 42%)}
+.home .tool-label{padding:14px 18px;justify-content:space-between;font-weight:650;font-size:16px;letter-spacing:-.4px}
+.home .resources{padding:0 24px}
+.home .linkrow{gap:18px;padding:18px 0;align-items:baseline}
+.home .linkrow+.linkrow{border-top:1px solid var(--hair)}
+.home .linkrow h3{font-size:16px;font-weight:690;letter-spacing:-.45px;min-width:120px}
+.home .linkrow div,.home .venues{gap:10px 24px;flex-wrap:wrap}
+.home .linkrow a,.home .venues a{color:var(--muted);gap:4px;font-size:14px;font-weight:570;letter-spacing:-.21px}
+.home .coin{padding:24px;margin-bottom:36px}
+.home .coinbar{gap:16px;flex-wrap:wrap}
+.home .coinbar h2{font-size:24px}
+.home .coinbar h2 svg{width:23px;height:23px}
+.home .coinbar .contract-section{margin:0;width:auto;display:flex;max-width:none;gap:9px;animation:none;opacity:1;flex-wrap:wrap;justify-content:flex-start}
+.home .contract-address,.home .share-btn,.home .monad-badge{box-shadow:none;border:0;background:var(--wash);color:var(--ink)}
+.home .coinbar .dock-cta{display:flex;flex:0 0 250px;max-width:100%;margin:0 0 0 auto;gap:8px;padding:0}
+.home .coinbar .btn-primary{height:44px;min-width:0;font-size:14px;border-radius:12px;flex:1;margin:0;padding:0;display:flex;align-items:center;justify-content:center;box-shadow:none;color:white}
+.home .coinbar .btn-primary-outline{color:var(--primary)}
+.home .venues{margin-top:18px}
+.home .endrow{gap:24px;justify-content:space-between}
+.home .endrow .footer{margin:0;opacity:1;transform:none;animation:none;padding:0;border:none;color:var(--muted);font-size:14px}
+.home .endrow .footer a{color:var(--muted)}
+.home .endrow .back{padding:9px;border-radius:50%;background:var(--paper2);border:1px solid var(--hair);display:flex}
+.home .footer-publisher{color:var(--muted);margin:22px 0 0!important;line-height:1.8;opacity:1!important}
+.home .footer-publisher a{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:1120px){
+.home .welcome{gap:20px;padding:32px 0 47px}
+.home .words p{max-width:340px}
+.home .start a{padding:0 15px;height:47px;font-size:15px}
+.home .panels,.home .tools,.home .games{gap:13px}
+.home .cardcopy{padding:13px}
+.home .cardcopy strong{font-size:18px}
+.home .games .game-card{gap:10px;padding:10px}
+.home .games .game-art{height:50px;width:50px}
+.home .games .game-name{font-size:15px}
+.home .game-xp{padding:3px 6px;font-size:11px}
+.home .coinbar .monad-badge{display:none}
+}
+@media(max-width:930px){
+.home .contract-full{display:none}.home .contract-short{display:inline}
+.home .cardcopy strong{font-size:17px}
+.home .start{gap:8px}
+.home .start a{padding:0 11px;font-size:14px;gap:7px}
+.home .games .game-card{gap:9px;padding:9px}
+.home .games .game-sub{font-size:12px}
+.home .game-xp{margin:0;font-size:10px}
+}
+@media(max-width:860px){
+.home #menu{display:flex}
+.home .panels{grid-template-columns:1fr 1fr;gap:15px}
+.home .art.pets img{bottom:-12%}
+.home .art.pets img:nth-child(2){bottom:-6%}
+.home .games{grid-template-columns:1fr}
+.home .games .game-card{padding:11px;gap:15px}
+.home .games .game-art{width:57px;height:57px}
+.home .games .game-name{font-size:17px}
+.home .games .game-sub{font-size:14px}
+.home .game-xp{font-size:12px;padding:4px 9px}
+.home h1{font-size:65px}
+.home .start a{font-size:13px;height:43px}
+.home .start a svg{width:17px}
+.home .welcome{grid-template-columns:43fr 57fr}
+.home .endrow .footer{font-size:12px}
+}
+@media(max-width:720px){
+.home .welcome{display:flex;flex-direction:column-reverse;padding:35px 0 30px;gap:38px}
+.home .collage{width:94%;max-width:500px;transform:rotate(-2.4deg)}
+.home .print{padding:4px;box-shadow:0 2px 0 #2d1a4b,0 7px 0 #be98ff,0 8px 0 1px #402462,0 12px 23px #612e8418;border-radius:13px;border-width:1.5px}
+.home .scribble{top:-25%;width:9%}
+.home .petsticker{bottom:-21%;width:14%;filter:drop-shadow(2px 0 white) drop-shadow(-2px 0 white) drop-shadow(0 -2px white) drop-shadow(0 2px white)}
+.home .doodle{transform:scale(.7);bottom:-30%}
+.home .words{display:flex;align-items:center;flex-direction:column}
+.home .words p{text-align:center;font-size:16px;max-width:348px;line-height:1.4}
+.home h1{font-size:clamp(61px,15vw,80px);margin:5px 0 12px}
+.home .brow{font-size:13px}
+.home .brow svg{width:17px;height:17px}
+.home .start{gap:10px;margin-top:20px}
+.home .start a{font-size:14px;padding:0 16px;height:45px}
+.home .homebrand{font-size:22px;gap:6px;letter-spacing:-1.2px}
+.home .homebrand img{width:34px;height:34px}
+.home .shelf{margin-bottom:31px}
+.home h2{font-size:24px;gap:6px;letter-spacing:-1.1px}
+.home .hd{margin-bottom:13px}
+.home .hd a{font-size:13px;gap:4px}
+.home .hd h2 svg{width:21px}
+.home .panels{gap:12px}
+.home .panel .art{aspect-ratio:1.63}
+.home .cardcopy{padding:12px 11px 14px}
+.home .cardcopy>span{font-size:13px;line-height:1.36}
+.home .cardcopy strong{font-size:16px;line-height:1.35;gap:4px}
+.home .cardcopy svg{width:16px}
+.home .art.pets img{bottom:0}
+.home .art.pets img:nth-child(2){bottom:0}
+.home .tools{grid-template-columns:1fr}
+.home .tool .shot{aspect-ratio:2.37}
+.home .tool-label{padding:12px 16px}
+.home .linkrow{display:block;padding:15px 0}
+.home .resources{padding:0 16px}
+.home .linkrow h3{margin-bottom:10px}
+.home .linkrow div,.home .venues{gap:10px 17px}
+.home .endrow{flex-wrap:wrap;gap:16px}
+.home .endrow .footer{order:3;width:100%;justify-content:flex-start;flex-wrap:wrap;text-align:left}
+.home .coin{padding:16px;margin-bottom:25px}
+.home .coinbar{gap:12px}
+.home .coinbar .dock-cta{flex:1 0 100%;margin:0}
+.home .share-btn{font-size:12px}
+.home .coinbar h2{font-size:21px}
+.home .footer-publisher{text-align:left!important}
+}
+@media(max-width:374px){
+.home .start{gap:7px}
+.home .start a{padding:0 11px;font-size:13px}
+.home .homebrand{font-size:20px}
+.home .panels{gap:8px}
+.home .cardcopy strong{font-size:14px}
+.home .cardcopy{padding:10px}
+.home .cardcopy>span{font-size:12px}
+.home .headops{gap:5px}
+.home .hd h2{font-size:21px}
+.home .hd a{font-size:12px}
+.home .game-xp{font-size:10px;padding:4px}
+.home .coinbar .contract-section{width:100%}
+}
+.home h1{letter-spacing:-.076em}
+.home .games .game-card{flex-direction:row;flex-wrap:nowrap}
+.home .games .game-xp{margin-left:auto}
+.home .tool .shot{aspect-ratio:2.06}
+.home .tool:first-child .shot>span{width:41%;top:42%}
+.home .art.pets img:first-child,.home .art.pets img:last-child{bottom:-9%}
+.home .art.pets img:nth-child(2){bottom:-3%}
+.home #fly-zone{opacity:.72}
+@media(max-width:720px){
+ .home .art.studio img{top:24%;border-width:2px}
+ .home .art.studio img:nth-child(2){top:16%;width:50%;left:25%}
+ .home .art.pets img:first-child,.home .art.pets img:last-child{bottom:0}
+ .home .art.pets img:nth-child(2){bottom:0;width:52%;left:24%}
+ .home .games .game-text{text-align:left;width:auto;flex:1}
+ .home .games .game-xp{height:auto;line-height:1.5}
+}
+@media(prefers-reduced-motion:reduce){.home *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
-  <!-- Price Ticker -->
-  <div class="price-ticker" id="priceTicker" role="banner" aria-label="Live token price data">
-    <div class="ticker-brand">
-      <div class="ticker-logo" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><path fill="#836EF9" d="M12 3c-2.599 0-9 6.4-9 9s6.401 9 9 9s9-6.401 9-9s-6.401-9-9-9m-1.402 14.146c-1.097-.298-4.043-5.453-3.744-6.549s5.453-4.042 6.549-3.743c1.095.298 4.042 5.453 3.743 6.549c-.298 1.095-5.453 4.042-6.549 3.743"/></svg>
-      </div>
-      <span class="ticker-name">$EMO</span>
-    </div>
-    <div class="ticker-divider"></div>
-    <div class="ticker-item">
-      <span class="ticker-value" id="tokenPrice"><span class="ticker-skeleton wide"></span></span>
-    </div>
-    <div class="ticker-item">
-      <span class="change-badge" id="priceChange"><span class="ticker-skeleton badge"></span></span>
-    </div>
-    <div class="ticker-item">
-      <span class="ticker-label">MC</span>
-      <span class="ticker-value" id="marketCap"><span class="ticker-skeleton"></span></span>
-    </div>
-    <div class="ticker-item hide-mobile">
-      <span class="ticker-label">Vol</span>
-      <span class="ticker-value" id="tickerVolume"><span class="ticker-skeleton"></span></span>
-    </div>
-    <div class="ticker-item hide-mobile">
-      <span class="ticker-label">Liq</span>
-      <span class="ticker-value" id="tickerLiquidity"><span class="ticker-skeleton"></span></span>
-    </div>
-    <div class="ticker-item hide-mobile">
-      <span class="ticker-label">FDV</span>
-      <span class="ticker-value" id="tickerFdv"><span class="ticker-skeleton"></span></span>
-    </div>
-    <span class="ticker-spacer"></span>
-    <span class="ticker-updated" id="tickerUpdated"></span>
-    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark and light theme">
-      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-    </button>
-    <span id="emoAuthSlot" class="emo-auth-host"></span>
-  </div>
+.home .flying-emonad{pointer-events:auto}
+.home .coinbar .btn-primary:not(.btn-primary-outline){background:#7141d5}
+.home .panel .art.pets img{filter:drop-shadow(0 4px 0 #52244824)}
+.home .panel .art.pets img:first-child,.home .panel .art.pets img:last-child{bottom:-6%}
+@media(max-width:720px){.home .panel .art.pets img:first-child,.home .panel .art.pets img:last-child{bottom:2%}}
 
-  <div class="container">
-    <!-- Background mascot + falling gems live INSIDE the container so buttons can blur them -->
-    <canvas id="tileCanvas" aria-hidden="true"></canvas>
-    <div class="flying-emonad" aria-hidden="true">
-      <div class="flying-emonad-fall">
-        <div class="flying-emonad-bob">
-          <img id="flyingEmonadImg" src="flapemonad/flap1.PNG" alt="">
-        </div>
-      </div>
-    </div>
-    <div class="stage animate-in" style="animation-delay:0.05s">
-      <picture>
-        <source srcset="site%20banner.webp" type="image/webp">
-        <img src="site%20banner.png" alt="Emonad" width="1500" height="500" class="header-image" decoding="async" fetchpriority="high">
-      </picture>
-    </div>
 
-    <header class="hub-intro">
-      <h1>Emonad <span>($EMO)</span> on Monad</h1>
-      <p>Play as Emonad, adopt a pet or make a meme with the purple-haired kid behind $EMO.</p>
-    </header>
+.home .container.bound{padding:0;display:block;text-align:left;min-height:0}
+.home .welcome{padding:27px 0 43px;gap:46px}
+.home h1{position:relative;width:max-content;margin-bottom:27px}
+.home .swoop{position:absolute;width:83%;left:3%;bottom:-.09em;color:#a069ff;transform:rotate(-.8deg)}
+.home .burst{transition:transform .5s cubic-bezier(.23,1.35,.51,1)}
+.home h1:hover .burst{transform:rotate(104deg) scale(1.1)}
+.home .collage{transform:rotate(-2deg);margin:0 auto}
+.home .collage [hidden]{display:none!important}
+.home .collage .print{padding:8px 8px 0;border-radius:19px;box-shadow:0 3px 0 #2d1a4b,0 10px 0 #be98ff,0 11px 0 2px #402462,0 25px 35px #53289824}
+.home .postcard{width:100%;aspect-ratio:2;overflow:hidden;border-radius:10px;touch-action:pan-y pinch-zoom;background:#251b48}
+.home .postcard canvas,.home .postcard>img{display:block;width:100%;height:100%;object-fit:cover}
+.home .postcard canvas{image-rendering:pixelated}
+.home .photo-foot,.home .photo-foot button{display:flex;align-items:center;justify-content:center;color:#211733}
+.home .photo-foot{height:52px;gap:10px;padding:0 4px}
+.home .photo-foot button{flex:none;width:35px;height:35px;border-radius:50%;border:1.5px solid #e2d9ef;background:#f8f5ff;transition:background .18s ease}
+.home .photo-foot button:is(:hover,:focus-visible){background:#7445d4;color:white;border-color:transparent}
+.home .tape{height:8.6%;top:-3.3%;left:9%;width:24%;transform:rotate(-9deg)}
+.home .scribble{top:-9.2%;width:7%;right:4%}
+.home .petsticker{width:12%;bottom:-4.5%;left:2.2%;transform:rotate(-10deg)}
+.home .doodle{left:-5.2%;bottom:11%;transform:rotate(-9deg)}
+.home .quick{position:relative;isolation:isolate;padding:25px 0 28px}
+.home .quick:before{content:"";position:absolute;inset:0 -23px;background:linear-gradient(100deg,var(--wash),color-mix(in srgb,var(--wash) 62%,var(--paper)));border-radius:26px;z-index:-1;border:1px solid color-mix(in srgb,var(--primary) 14%,transparent);pointer-events:none}
+.home .quick h2 svg{fill:var(--primary)}
+.home .quick .game-xp.done{color:#137346;background:#ddfae9}
+.home .quick .game-sub.live b{font-weight:730;color:var(--primary)}
+.home .resources{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:24px 0}
+.home .linkrow{padding:0 25px;display:block}
+.home .linkrow+.linkrow{border-top:0;border-left:1px solid var(--hair)}
+.home .linkrow div{display:grid;grid-template-columns:1fr;gap:0;margin-top:8px}
+.home .linkrow a{justify-content:space-between;min-height:34px}
+.home .linkrow a svg{color:var(--primary);opacity:.72}
+.home .linkrow a:hover svg{opacity:1}
+.home .endrow .footer{max-width:none}
+.home .coinbar .btn-primary-outline{border:1px solid var(--primary)}
+.home .panel:focus-visible,.home .game-card:focus-visible,.home .tool:focus-visible{outline-offset:3px}
+.home .back:hover{color:var(--primary)}
+@media(max-width:1140px){
+.home .welcome{gap:30px}
+.home .linkrow{padding:0 18px}
+.home .photo-foot{height:46px;gap:7px}
+.home .doodle{transform:rotate(-9deg) scale(.82);left:-7%}
+}
+@media(max-width:1010px){
+.home .linkrow{padding:0 14px}
+.home .welcome{gap:21px}
+.home .photo-foot{height:44px}
+.home .photo-foot button{width:32px;height:32px}
+.home .quick:before{inset:0 -14px}
+}
+@media(max-width:860px){
+.home .resources{grid-template-columns:1fr 1fr;gap:23px 0}
+.home .linkrow:nth-child(3){border:0}
+.home .linkrow{padding:0 24px}
+.home .doodle{display:none}
+.home .welcome{gap:20px}
+.home .photo-foot{gap:5px}
+.home .collage .print{padding:5px 5px 0;border-radius:15px}
+.home .quick{padding:19px 0}
+}
+@media(max-width:720px){
+.home .welcome{padding:28px 0 24px;gap:32px}
+.home h1{margin-bottom:17px}
+.home .scribble{width:9%;top:-11%}
+.home .petsticker{width:14%;bottom:-4%;left:2%}
+.home .collage .print{box-shadow:0 2px 0 #2d1a4b,0 6px 0 #be98ff,0 7px 0 1px #402462,0 12px 23px #612e8418}
+.home .quick:before{inset:0 -2vw;border-radius:23px}
+.home .linkrow{padding:0 16px}
+.home .linkrow a{min-height:38px;font-size:13px}
+.home .linkrow h3{font-size:15px}
+.home .resources{padding:18px 0;gap:15px 0}
+}
+@media(max-width:540px){
+.home .linkrow{padding:0 12px}
+.home .linkrow a{font-size:12.5px}
+.home .linkrow a svg{width:13px}
+.home .photo-foot{height:43px;padding:0 1px}
+.home .photo-foot button{width:34px;height:34px}
+}
+@media(max-width:374px){
+.home .linkrow a svg{display:none}
+}
+@media(max-width:359px){
+.home .photo-foot{gap:4px}
+.home .photo-foot button{width:30px;height:30px}
+.home .linkrow{padding:0 9px}
+.home .linkrow h3{letter-spacing:-.6px;font-size:14px}
+}
 
-    <div class="games animate-in" style="animation-delay:0.18s" aria-label="Games">
-      <a href="https://ai.emonad.lol" target="_blank" rel="noopener noreferrer" class="game-card featured game-card-studio">
-        <span class="game-trio">
-          <span class="game-art game-art-trio"><img src="img/studio-catgirl.webp" alt="" width="144" height="144" loading="lazy"></span>
-          <span class="game-art game-art-trio"><img src="img/studio-skate.webp" alt="" width="144" height="144" loading="lazy"></span>
-          <span class="game-art game-art-trio"><img src="img/studio-clash.webp" alt="" width="144" height="144" loading="lazy"></span>
-        </span>
-        <span class="game-text">
-          <span class="game-name">Emo AI Studio <span class="game-ext" aria-hidden="true">&#8599;</span></span>
-          <span class="game-sub">On-brand AI images and video of Emonad</span>
-          <span class="game-note">powered by <b>imgnAI</b>, our official AI partner &middot; no account</span>
-        </span>
-        <span class="game-go">Open the studio <span aria-hidden="true">&rarr;</span></span>
-        <span class="game-new">NEW</span>
-      </a>
-      <a href="https://monad.emonad.lol/" target="_blank" rel="noopener noreferrer" class="game-card featured game-card-wing">
-        <span class="game-trio">
-          <span class="game-art game-art-trio"><img src="img/wing-store.webp" alt="" width="144" height="144" loading="lazy"></span>
-          <span class="game-art game-art-trio"><img src="img/wing-lab.webp" alt="" width="144" height="144" loading="lazy"></span>
-          <span class="game-art game-art-trio"><img src="img/wing-plaza.webp" alt="" width="144" height="144" loading="lazy"></span>
-        </span>
-        <span class="game-text">
-          <span class="game-name">Monad Wing <span class="game-ext" aria-hidden="true">&#8599;</span></span>
-          <span class="game-sub">Walk through Monad in your browser</span>
-          <span class="game-note">from <b>The Emoverse</b> &middot; live mainnet data &middot; PC &amp; phone</span>
-        </span>
-        <span class="game-go">Walk in <span aria-hidden="true">&rarr;</span></span>
-        <span class="game-new">NEW</span>
-      </a>
-      <a href="https://emogotchi.emonad.lol/adopt/" target="_blank" rel="noopener noreferrer" class="game-card featured">
-        <span class="game-duo">
-          <span class="game-art game-art-pet game-art-cat"><img src="img/emonadgotchi.webp" alt="" width="320" height="320" loading="lazy"></span>
-          <span class="game-art game-art-pet game-art-frok"><img src="img/frok.webp" alt="" width="320" height="320" loading="lazy"></span>
-        </span>
-        <span class="game-text">
-          <span class="game-name">Emogotchi <span class="game-ext" aria-hidden="true">&#8599;</span></span>
-          <span class="game-sub">Five free pets that live in your wallet</span>
-          <span class="game-note"><b>free</b> to mint &middot; one of each per wallet &middot; all on chain</span>
-        </span>
-        <span class="game-go">Adopt a pet &mdash; free <span aria-hidden="true">&rarr;</span></span>
-        <span class="game-new">NEW</span>
-      </a>
-      <a href="emo-crush/" class="game-card" data-game="emocrush">
-        <span class="game-art"><img src="emo-crush/emonad-200.webp" alt="" width="200" height="200" loading="lazy"></span>
-        <span class="game-text">
-          <span class="game-name">Emo Crush</span>
-          <span class="game-sub">Match-3 · 50 levels</span>
-        </span>
-        <span class="game-xp">+5 XP</span>
-      </a>
-      <a href="flapemonad/" class="game-card" data-game="flap">
-        <span class="game-art game-art-flap"><img src="img/bird.webp" alt="" width="320" height="320" loading="lazy"></span>
-        <span class="game-text">
-          <span class="game-name">Flap Emonad</span>
-          <span class="game-sub">Tap to fly</span>
-        </span>
-        <span class="game-xp">+5 XP</span>
-      </a>
-      <a href="tarot/" class="game-card" data-game="tarot">
-        <span class="game-art game-art-tarot"><img src="img/tarot-card.webp" alt="" width="160" height="290" loading="lazy"></span>
-        <span class="game-text">
-          <span class="game-name">Emo Tarot</span>
-          <span class="game-sub">22 arcana</span>
-        </span>
-        <span class="game-xp">+5 XP</span>
-      </a>
-      <a href="arcade.html" class="game-card featured game-card-arcade">
-        <span class="game-trio">
-          <span class="game-art game-art-trio"><img src="arcade/skate-icon.webp" alt="" width="144" height="144" loading="lazy"></span>
-          <span class="game-art game-art-trio"><img src="arcade/fall-icon.webp" alt="" width="144" height="144" loading="lazy"></span>
-          <span class="game-art game-art-trio"><img src="arcade/night-icon.webp" alt="" width="144" height="144" loading="lazy"></span>
-          <span class="game-art game-art-trio"><img src="arcade/ngu-icon.webp" alt="" width="144" height="144" loading="lazy"></span>
-          <span class="game-art game-art-trio"><img src="arcade/ngd-icon.webp" alt="" width="144" height="144" loading="lazy"></span>
-          <span class="game-art game-art-trio"><img src="arcade/pinball-icon.webp" alt="" width="144" height="144" loading="lazy"></span>
-        </span>
-        <span class="game-text">
-          <span class="game-name game-name-arcade">Emo Arcade</span>
-          <span class="game-sub">Six free games starring Emonad</span>
-          <span class="game-note"><b>free</b> in your browser &middot; made for phones &middot; plus the Pixel Pack</span>
-        </span>
-        <span class="game-go">Play free <span aria-hidden="true">&rarr;</span></span>
-        <span class="game-new">NEW</span>
-      </a>
-    </div>
 
-    <div class="dock animate-in" style="animation-delay:0.26s">
-      <div class="button-section">
-        <div class="section-label">Explore</div>
-        <div class="button-grid">
-          <a href="https://foundation.emonad.lol/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Emonad Foundation</a>
-          <a href="https://ai.emonad.lol" target="_blank" rel="noopener noreferrer" class="btn btn-outline">AI Studio</a>
-          <a href="/prompter" class="btn btn-outline">Emonad Prompter</a>
-          <a href="https://monad.emonad.lol/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Monad Wing</a>
-          <a href="memes.html" class="btn btn-outline">Memes</a>
-          <a href="meme-maker.html" class="btn btn-outline">Meme Maker</a>
-          <a href="gifs.html" class="btn btn-outline">GIFs</a>
-          <a href="https://chromewebstore.google.com/detail/emo-meme-picker/fhabdopcgbnnijmbmhfijlohheipckoe" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Emo Extension</a>
-          <a href="https://chromewebstore.google.com/detail/emo-theme/hlhjidmdpgiigmjobbaalnnjgpmkipin" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Chrome Theme</a>
-        </div>
-      </div>
+.home .collage .print.header-image{aspect-ratio:auto;transform:none;border:2px solid #352447}
+.home .games .game-card::before{inset:0 0 auto auto;aspect-ratio:auto;height:100%;background:linear-gradient(90deg,transparent,#b587fc18)}
+.home .games .game-card:not(.featured) .game-xp{font-size:12px;letter-spacing:0;padding:4px 8px}
+@media(max-width:1120px){.home .games .game-card:not(.featured) .game-xp{font-size:11px;padding:3px 6px}}
+@media(max-width:930px) and (min-width:861px){.home .games .game-card:not(.featured) .game-xp{font-size:10px;padding:3px 5px}}
+@media(max-width:720px){.home .collage .print.header-image{border-width:1.5px}}
+@media(max-width:359px){.home .games .game-card:not(.featured) .game-xp{font-size:10px;padding:3px 6px}}
 
-      <div class="button-section">
-        <div class="section-label">Community</div>
-        <div class="button-grid">
-          <a href="https://x.com/emonadmeme" class="btn btn-outline" target="_blank" rel="noopener noreferrer"><svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>X</a>
-          <a href="https://www.instagram.com/emonadmeme/" class="btn btn-outline" target="_blank" rel="noopener noreferrer"><svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>Instagram</a>
-          <a href="https://www.tiktok.com/@emonadmeme" class="btn btn-outline" target="_blank" rel="noopener noreferrer"><svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>TikTok</a>
-          <a href="https://t.me/+8RP7jI5wA3o2N2Fh" class="btn btn-outline" target="_blank" rel="noopener noreferrer"><svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.479.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>Telegram</a>
-          <a href="chart.html" class="btn btn-outline">XP Leaderboard</a>
-        </div>
-      </div>
+/* A single sticky navigation row. Market details use the existing price feed. */
+html{scroll-padding-top:96px}
+.home #priceTicker.topbar{
+ display:block;position:sticky;top:0;z-index:30;height:auto;max-width:none;width:100%;overflow:visible;
+ padding:0;background:color-mix(in srgb,var(--paper2) 92%,transparent);box-shadow:0 1px 0 var(--hair);
+ backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);color:var(--ink);
+ border:0;line-height:1.4;text-align:left;font:600 15px/1.4 'Space Grotesk',Arial,sans-serif
+}
+.home .rail{max-width:1140px;width:92%;margin:auto;display:flex;align-items:center;height:78px;gap:clamp(28px,4.5vw,62px);position:relative}
+.home .rail [hidden]{display:none!important}
+.home .rail .homebrand{font-size:27px;letter-spacing:-1.65px;gap:7px}
+.home .homebrand img{width:42px;height:44px;transition:transform .25s}
+.home .homebrand:hover img{transform:rotate(5deg)}
+[data-theme="dark"] .home .homebrand img{filter:drop-shadow(1px 0 #bb98ec) drop-shadow(-1px 0 #bb98ec) drop-shadow(0 -1px #bb98ec) drop-shadow(0 1px #bb98ec)}
+.home .rail .headops{margin-left:auto;gap:12px;flex:none}
+.home #mainmenu{display:flex;align-items:center;gap:clamp(20px,2.1vw,31px);white-space:nowrap}
+.home #mainmenu .path{font:650 15px/1.2 'Space Grotesk',Arial,sans-serif;letter-spacing:-.44px;display:flex;align-items:center;background:transparent;border:none;gap:5px;padding:12px 0;text-decoration:none;color:var(--ink)}
+.home #mainmenu .path svg{opacity:.66;stroke-width:2.25}
+.home #mainmenu .path:is(:hover,[aria-expanded=true]){color:var(--primary)}
+.home .rail button[aria-expanded=true][data-panel] >svg:last-child{transform:rotate(180deg)}
+.home .rail button[data-panel] >svg:last-child{transition:transform .2s ease}
+.home .rail .bucket,.home .rail .market{position:relative}
+.home .rail .pocket,.home .rail #menu{display:none}
+.home .rail #wideTheme,.home .rail #compactTheme{display:flex}
+.home .rail #wideTheme:empty{display:none}
+.home .rail .quote,.home #priceTicker #themeToggle,.home .rail #menu,.home .rail #emoAuthSlot button{display:inline-flex;align-items:center;justify-content:center;flex:none;height:40px;box-shadow:none;border:1px solid var(--hair);background:var(--paper2);color:var(--ink);border-radius:13px;transition:color .18s,border-color .18s,background .18s}
+.home .rail #menu{display:none}
+.home .rail .quote{gap:8px;padding:0 11px;letter-spacing:-.2px;background:var(--paper);font-size:13px}
+.home #priceTicker .quote #tokenPrice{font-weight:720;color:var(--ink);font-size:13px;font-variant-numeric:tabular-nums}
+.home #priceTicker .quote .ticker-logo{display:flex;align-items:center;width:19px;height:19px;padding:0}
+.home #priceTicker .quote .ticker-logo svg{width:100%;height:100%}
+.home .quote>svg{color:var(--muted)}
+.home #priceTicker .quote .change-badge{font-size:12px;line-height:1.3;padding:2px 5px;border-radius:6px;font-weight:690}
+.home #priceTicker #themeToggle{width:40px;position:relative;margin:0;padding:0;transform:none}
+.home #priceTicker #themeToggle svg{width:19px;height:19px}
+.home #priceTicker :is(.quote,#themeToggle,#menu):is(:hover,[aria-expanded=true]){background:var(--wash);border-color:var(--tint);color:var(--primary)}
+.home .rail #emoAuthSlot{display:flex;min-height:40px;align-items:center;min-width:92px;justify-content:end}
+.home .rail #emoAuthSlot button{font-family:inherit;font-weight:680;font-size:14px;letter-spacing:-.35px}
+.home .rail #emoAuthSlot .emo-auth-btn{color:var(--paper);background:var(--ink);border-color:transparent;gap:9px;padding:0 17px;min-width:96px}
+.home .rail #emoAuthSlot .emo-auth-btn:before{display:block;content:"";background:currentColor;width:14px;height:15px;clip-path:polygon(0 0,30% 0,54% 35%,84% 0,98% 0,60% 44%,100% 100%,70% 100%,42% 61%,10% 100%,0 100%,36% 53%,0 0,15% 8%,75% 92%,85% 92%,25% 8%,15% 8%,0 0)}
+.home .rail #emoAuthSlot .emo-auth-btn:hover{background:#7141d5;color:white}
+.home .rail #emoAuthSlot .emo-auth-widget{padding:0 12px 0 5px;gap:8px;background:var(--wash)}
+.home .rail #emoAuthSlot .emo-auth-widget img{width:28px;height:28px}
+.home .rail #emoAuthSlot .emo-auth-widget span{color:var(--ink);font-size:13px}
+.home .rail #emoAuthSlot .emo-auth-widget.has-daily{border-color:var(--primary)}
+.home .rail #emoAuthSlot .emo-auth-widget:hover{border-color:var(--primary)}
+.home .rail .drawer{position:absolute;top:calc(100% + 9px);left:-21px;min-width:278px;background:var(--paper2);padding:8px;border-radius:19px;border:1px solid var(--hair);box-shadow:0 14px 40px #2114401f,0 3px 6px #2814520c;animation:unfold .17s ease both;max-height:calc(100dvh - 100px);overflow:auto;overscroll-behavior:contain;z-index:3}
+@keyframes unfold{from{opacity:0;translate:0 -5px}to{opacity:1;translate:0 0}}
+.home #mainmenu .drop-item,.home #mainmenu .list-end{display:flex;align-items:center;gap:12px;text-align:left;line-height:1.3;text-decoration:none;color:var(--ink);padding:9px 11px;border-radius:12px}
+.home #mainmenu .drop-item:is(:hover,:focus-visible),.home #mainmenu .list-end:hover{background:var(--wash)}
+.home .rail .drop-item img{width:42px;height:42px;object-fit:cover;border-radius:10px;background:var(--wash)}
+.home #make-list .drop-item:nth-child(4) img{background:#111019;object-fit:contain;padding:5px}
+.home #make-list .drop-item:nth-child(n+5) img{object-position:83% center}
+.home .rail .drop-item small{color:var(--muted);display:block;font-weight:520;font-size:12px;margin-top:1px}
+.home .rail .drop-item b{font-size:15px;letter-spacing:-.4px}
+.home #mainmenu .drawer a svg{margin-left:auto;color:var(--primary)}
+.home #mainmenu .list-end{border-top:1px solid var(--hair);border-radius:0;margin:6px 0 0;padding:12px 12px 8px;color:var(--primary);font-size:14px}
+.home .rail #breakdown{right:0;left:auto;width:303px;padding:18px 19px;font-size:14px}
+.home .rail .quote-title,.home .rail .quote-title b,.home .rail .markets,.home .rail .markets button,.home .rail .markets a{display:flex;align-items:center;gap:6px;justify-content:space-between}
+.home .rail .quote-title b{font-size:18px;letter-spacing:-.7px}
+.home .rail .quote-title svg{width:22px;height:22px}
+.home #priceTicker .rail #tickerUpdated{display:block!important;font-size:12px;color:var(--muted);opacity:1;letter-spacing:0}
+.home #breakdown dl{display:grid;grid-template-columns:1fr 1fr;gap:16px 10px;margin:14px 0 17px;padding:16px 0 0;border-top:1px solid var(--hair)}
+.home #breakdown dt{color:var(--muted);font-size:13px}
+.home #breakdown dd{margin:1px 0 0;text-align:left}
+.home #priceTicker #breakdown dd .ticker-value{display:inline;font-size:18px;color:var(--ink);font-weight:700;letter-spacing:-.5px}
+.home .markets>*{padding:10px 14px;display:flex;align-items:center;border-radius:11px;justify-content:center!important;flex:auto;font:inherit;letter-spacing:-.4px}
+.home .markets a{background:var(--wash);color:var(--primary)}
+.home .markets button{background:#7240d5;color:white;border:none}
+.home .markets>*:hover{background:var(--ink);color:var(--paper)}
+.home #mobileQuote{display:none}
+@media(max-width:1199px){
+ .home .rail{gap:30px}
+ .home #mainmenu{gap:20px}
+ .home .rail .headops{gap:8px}
+ .home #mainmenu .path.about{display:none}
+}
+@media(max-width:1060px){
+ .home #priceTicker .quote #priceChange{display:none}
+ .home #mobileQuote{display:flex;justify-content:space-between;align-items:center;margin-top:12px;color:var(--muted)}
+}
+@media(max-width:960px){
+ html{scroll-padding-top:79px}
+ .home .rail{height:68px;gap:10px}
+ .home .rail .homebrand{font-size:24px}
+ .home .rail .homebrand img{width:37px;height:39px}
+ .home .rail #menu{display:flex;width:40px}
+ .home #mainmenu{display:none}
+ .home #mainmenu.open{position:absolute;top:calc(100% + 6px);left:auto;right:0;width:min(92vw,390px);display:block;max-height:calc(100dvh - 93px);padding:10px 18px;border-radius:18px;background:var(--paper2);border:1px solid var(--hair);overflow-y:auto;overscroll-behavior:contain;box-shadow:0 12px 45px #180c3b25;z-index:5;animation:unfold .17s ease both}
+ .home #mainmenu .path,.home #mainmenu .path.about{display:flex;width:100%;justify-content:space-between;min-height:47px;font-size:16px}
+ .home #mainmenu>*+*{border-top:1px solid var(--hair)}
+ .home .rail .pocket{display:flex;align-items:center;justify-content:space-between;padding:10px 0 4px}
+ .home .rail #mainmenu .pocket a{color:var(--primary);display:flex;gap:7px}
+ .home #mainmenu .bucket .drawer{position:static;border:0;box-shadow:none;background:var(--paper);padding:4px;border-radius:12px;margin-bottom:12px;overflow:visible;max-height:none;min-width:0}
+ .home #mainmenu .drawer a{border:0}
+ .home #mainmenu .drawer .list-end{margin:0;padding:10px 14px}
+ .home #mainmenu .drawer .drop-item{padding:7px 12px}
+ .home #mainmenu .drop-item img{width:36px;height:36px}
+ .home #mainmenu .pocket:has(#compactTheme:empty){padding-bottom:10px}
+}
+@media(min-width:601px) and (max-width:960px){
+ .home #priceTicker .quote #priceChange{display:block}
+ .home #mobileQuote{display:none}
+}
+@media(max-width:600px){
+ .home .rail{height:65px;gap:6px}
+ .home .rail .market{position:static}
+ .home .rail #breakdown{right:0;top:calc(100% + 6px);width:min(92vw,320px)}
+ .home .rail .headops{gap:7px}
+ .home .rail .homebrand{font-size:21px;gap:4px;letter-spacing:-1.3px}
+ .home .rail .homebrand img{width:32px;height:36px}
+ .home .rail #emoAuthSlot{min-width:0}
+ .home .rail #emoAuthSlot button,.home .rail .quote,.home .rail #menu{height:36px;border-radius:11px}
+ .home .rail #emoAuthSlot .emo-auth-btn{padding:0 12px;min-width:0;font-size:13px;gap:6px}
+ .home .rail #emoAuthSlot .emo-auth-btn:before{height:12px;width:12px}
+ .home .rail #menu{width:36px}
+ .home .rail .quote{gap:4px;padding:0 7px}
+ .home #priceTicker .quote #tokenPrice{font-size:12px}
+ .home #priceTicker .quote .ticker-logo{width:16px;height:16px}
+ .home .rail #emoAuthSlot .emo-auth-widget{padding:0 7px 0 4px;gap:5px}
+ .home .rail #emoAuthSlot .emo-auth-widget img{width:23px;height:23px}
+ .home .rail #emoAuthSlot .emo-auth-widget span{font-size:11px}
+ .home .rail #emoAuthSlot button:only-child:has(span:only-child){padding-inline:7px}
+ .home .quote .ticker-skeleton.wide{width:45px}
+}
+@media(max-width:420px){
+ .home .rail .quote>svg{width:12px}
+ .home .rail .quote{gap:2px}
+ .home .rail .headops{gap:5px}
+ .home .rail .quote{padding:0 5px}
+}
+@media(max-width:374px){
+ .home .rail .homebrand{font-size:19px}
+ .home .rail .homebrand img{width:28px;height:32px}
+ .home .rail #emoAuthSlot .emo-auth-btn{padding:0 10px}
+ .home .rail #emoAuthSlot .emo-auth-btn:before{display:none}
+ .home .rail .quote .ticker-logo{display:none!important}
+ .home .rail .quote>svg{width:11px}
+ .home .rail .quote{padding-inline:6px}
+ .home #priceTicker .quote #tokenPrice{font-size:11px}
+}
+@media(max-width:345px){
+ .home .rail #emoAuthSlot .emo-auth-widget img{display:none}
+ .home .rail #emoAuthSlot .emo-auth-widget{padding:0 5px}
+ .home .rail .homebrand{font-size:18px;gap:3px}
+ .home .rail #menu{width:31px}
+}
 
-      <div class="button-section">
-        <div class="section-label">Trade</div>
-        <div class="button-grid">
-          <a href="https://nad.fun/tokens/0x81A224F8A62f52BdE942dBF23A56df77A10b7777" class="btn btn-outline" target="_blank" rel="noopener noreferrer">Nad.fun</a>
-          <a href="https://dex.dirol.io/token/0x81a224f8a62f52bde942dbf23a56df77a10b7777" class="btn btn-outline" target="_blank" rel="noopener noreferrer">Dirol</a>
-          <a href="https://pump.fun/coin/0x81A224F8A62f52BdE942dBF23A56df77A10b7777?share" class="btn btn-outline" target="_blank" rel="noopener noreferrer">Pump.fun</a>
-          <a href="https://fomo.family/tokens/monad/0x81a224f8a62f52bde942dbf23a56df77a10b7777" class="btn btn-outline" target="_blank" rel="noopener noreferrer">Fomo</a>
-          <a href="https://dexscreener.com/monad/0x714a2694c8d4f0b1bfba0e5b76240e439df2182d" class="btn btn-outline" target="_blank" rel="noopener noreferrer">DEX</a>
-          <a href="https://opensea.io/token/monad/0x81a224f8a62f52bde942dbf23a56df77a10b7777?timeframe=all_time&candleSize=one_day" class="btn btn-outline" target="_blank" rel="noopener noreferrer">OpenSea</a>
-        </div>
-      </div>
+.home #priceTicker .rail .change-badge.negative{color:#af2839;background:#ffe6ea}
+.home #priceTicker .rail .change-badge.positive{color:#087444;background:#ddf7e9}
+[data-theme=dark] .home #priceTicker .rail .change-badge.negative{color:#ff94a1;background:#471928}
+[data-theme=dark] .home #priceTicker .rail .change-badge.positive{color:#7ae2ac;background:#0e3828}
+@media(max-width:406px){
+ .home .rail:has(.emo-auth-widget) .quote>svg{display:none}
+}
+@media(max-width:387px){
+ .home .rail .quote>svg{display:none}
+}
+@media(max-width:359px){
+ .home .rail #emoAuthSlot button:only-child:has(span:only-child){padding-inline:5px}
+}
+@media(max-width:330px){
+ .home .rail:has(.emo-auth-widget) .homebrand img{display:none}
+}
 
-      <div class="primary-actions dock-cta">
-        <a href="https://pump.fun/coin/0x81A224F8A62f52BdE942dBF23A56df77A10b7777?share" class="btn-primary" target="_blank" rel="noopener noreferrer">Buy $EMO</a>
-        <button type="button" class="btn-primary btn-primary-outline" id="chartBtn">Chart</button>
-      </div>
-    </div>
 
-    <div class="contract-section animate-in" style="animation-delay:0.51s">
-      <div class="contract-address" id="contractAddress" role="button" tabindex="0" aria-label="Copy contract address to clipboard">
-        <span id="contractText"><span class="contract-full">0x81A224F8A62f52BdE942dBF23A56df77A10b7777</span><span class="contract-short">0x81A2...7777</span></span>
-        <svg class="copy-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-      </div>
-      <div class="monad-badge" aria-label="Live on Monad network">
-        <svg class="monad-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="#836EF9" d="M12 3c-2.599 0-9 6.4-9 9s6.401 9 9 9s9-6.401 9-9s-6.401-9-9-9m-1.402 14.146c-1.097-.298-4.043-5.453-3.744-6.549s5.453-4.042 6.549-3.743c1.095.298 4.042 5.453 3.743 6.549c-.298 1.095-5.453 4.042-6.549 3.743"/></svg>
-        <span class="live-indicator">
-          <span class="dot" aria-hidden="true"></span>
+/* Rooftop print and the rest of the collection */
+:root{--paper:#fbfaff;--ink:#1d182c;--muted:#5f5b72;--hair:#e3dfed;--primary:#7040d7;--spot:#d9c4ff91;--speck:#795baa29}
+[data-theme=dark]{--paper:#110e1c;--paper2:#1c192a;--ink:#faf8ff;--muted:#c0bbd2;--hair:#393148;--primary:#c1a2fe;--spot:#5e329160;--speck:#ece3ff16}
+.home .welcome{padding:56px 0 55px;gap:46px}
+.home .words .brow{font-size:15px;gap:6px}
+.home .brow svg{width:21px;height:21px}
+.home .words p{font-size:clamp(17px,1.45vw,20px);line-height:1.44}
+.home .words h1{margin-top:11px;margin-bottom:27px}
+.home .swoop{width:82%}
+.home .friends,.home .friends a{display:flex;align-items:center}
+.home .friends{gap:17px;margin-top:26px}
+.home .friends i{width:1px;height:14px;background:var(--hair)}
+.home .friends a{color:var(--muted);gap:8px;font-weight:650;letter-spacing:-.25px;font-size:14px;padding:3px 0}
+.home .friends svg{color:var(--ink)}
+.home .friends a:hover,.home .friends a:hover svg{color:var(--primary)}
+.home .start{margin-top:25px}
+.home .start a{border-radius:14px;height:52px;padding:0 23px;font-weight:720}
+.home .start a.launch{background:linear-gradient(160deg,#8953f4,#6b34d0);box-shadow:inset 0 1px 0 #ffffff47,0 3px 0 #492295,0 9px 22px #713ad321}
+.home .start a.make{border-color:color-mix(in srgb,var(--muted) 31%,var(--paper2))}
+.home .start svg{stroke-width:1.95}
+.home .collage{transform:rotate(-2.2deg)}
+.home .collage .print.header-image{padding:8px 8px 0;border-radius:21px;box-shadow:0 3px 0 #2d1a4b,0 10px 0 #c2a1ff,0 11px 0 2px #402462,0 22px 40px #45237b22}
+.home .postcard{border-radius:12px}
+.home .photo-foot{height:53px;padding-inline:6px;justify-content:space-between}
+.home .hand{margin-left:16%;height:31px;width:auto;max-width:60%;overflow:visible;color:#372341;transform:rotate(-.8deg)}
+.home .photo-foot button{width:34px;height:34px;border-radius:50%;border:1px solid #e8e2f0;background:#f7f5fe;color:#443955}
+.home .photo-foot button svg{stroke-width:2.65}
+.home #motionSwitch:is(:hover,:focus-visible){background:#6534c5;color:white}
+.home #motionSwitch[data-paused=true] svg:first-child,.home #motionSwitch:not([data-paused=true]) svg:last-child{display:none}
+.home #motionSwitch svg:last-child{fill:currentColor;stroke-width:1.75}
+.home .print:has([data-paused=false]) #nightBoard{cursor:crosshair}
+.home .collage .petsticker{left:1.5%;width:13%;bottom:-4.5%;pointer-events:none}
+.home .scribble{width:8.5%;right:0;top:-11%}
+.home .tape{top:-3%;left:9%;height:9.5%;background:repeating-linear-gradient(90deg,#ae81fa59 0 6px,#ceb0ff6e 6px 12px),repeating-linear-gradient(0deg,#ffe9ff40 0 6px,transparent 6px 12px),#c098ffcb}
+.home .doodle{bottom:14%;left:-5.5%}
+.home .shelf{margin-bottom:45px}
+.home .hd{margin-bottom:19px}
+.home .hd h2{font-size:30px;letter-spacing:-1.55px}
+.home .hd a svg{transition:translate .2s ease}
+.home .hd a:hover{text-decoration:none}
+.home .hd a:hover svg{translate:3px}
+.home #play .hd h2 svg{fill:#c7a4ff;color:var(--ink);stroke-width:1.5;transform:rotate(12deg)}
+.home .panels{gap:18px}
+.home .panel,.home .tool{padding:7px;border-radius:22px;box-shadow:0 3px 0 #3c28660b,0 7px 19px #37225a06}
+.home .panel .art,.home .tool .shot{border-radius:15px;aspect-ratio:1.81}
+.home .cardcopy{padding:14px 10px 11px}
+.home .cardcopy strong{font-size:20px;line-height:1.3}
+.home .cardcopy strong svg,.home .tool-label svg{color:var(--primary);width:22px;height:22px;stroke-width:2;transition:transform .2s}
+.home .panel:hover .cardcopy svg,.home .tool:hover .tool-label svg{transform:translate(2px,-2px)}
+.home .cardcopy>span{margin-top:6px;text-wrap:pretty}
+.home .tool .shot{aspect-ratio:2.02}
+.home .tool-label{padding:13px 10px 7px}
+.home .quick{padding:27px 0 29px}
+.home .quick:before{border-color:color-mix(in srgb,var(--primary) 16%,transparent);background:radial-gradient(circle at 77% 90%,var(--spot),transparent 52%),linear-gradient(100deg,var(--wash),color-mix(in srgb,var(--paper2) 45%,var(--wash)))}
+.home .quick:after{content:"";position:absolute;inset:1px -20px;background:radial-gradient(circle,var(--speck) 1px,transparent 1px) 0 0/11px 11px;mask-image:linear-gradient(115deg,transparent 25%,black 70%,transparent 98%);z-index:-1;pointer-events:none}
+.home .quick h2 svg{fill:#ffdc76;stroke:#4d3076;stroke-width:1.75;transform:rotate(6deg)}
+.home .quick .game-card{border-radius:16px;backdrop-filter:none}
+.home .quick .game-art{border-radius:12px}
+.home .quick .game-card .game-name{font-size:18px}
+.home .resources,.home .coin{border-radius:21px}
+.home .linkrow h3{font-size:17px}
+.home .coin{background:linear-gradient(115deg,var(--paper2),var(--wash));border-color:color-mix(in srgb,var(--primary) 24%,var(--paper2))}
+.home .coin .contract-address,.home .coin .share-btn,.home .coin .monad-badge{border:1px solid var(--hair);background:var(--paper2)}
+@media(max-width:1130px){
+ .home .welcome{padding:47px 0 49px;gap:31px}
+ .home .start a{height:48px;padding-inline:16px}
+ .home .photo-foot{height:46px}
+ .home .hand{height:27px}
+ .home .panels{gap:13px}
+ .home .cardcopy,.home .tool-label{padding:12px 6px 8px}
+ .home .cardcopy strong{font-size:18px}
+ .home .quick .game-card .game-name{font-size:16px}
+ .home .cardcopy strong svg{width:18px}
+ .home .friends{margin-top:22px}
+}
+@media(max-width:960px){
+ .home .welcome{gap:22px;padding:37px 0 40px}
+ .home .start a{height:44px;padding-inline:12px;font-size:14px}
+ .home .collage .print.header-image{border-radius:17px;padding:6px 6px 0}
+ .home .photo-foot{height:43px;padding-inline:3px}
+ .home .hand{height:24px}
+ .home .friends{gap:14px;margin-top:17px}
+ .home .friends a{font-size:13px}
+ .home .words p{font-size:17px}
+ .home .words h1{margin-bottom:21px}
+ .home .panel{padding:5px;border-radius:18px}
+ .home .panel .art{border-radius:13px}
+ .home .cardcopy strong{font-size:16px}
+ .home .cardcopy>span{font-size:13px}
+ .home .shelf{margin-bottom:36px}
+ .home .quick:after{inset:0}
+ .home .quick{padding:19px 0 22px}
+}
+@media(max-width:860px){
+ .home .start a{font-size:13px;padding-inline:10px}
+ .home .friends a{font-size:12px;gap:6px}
+ .home .friends svg{width:15px}
+ .home .panel .art{aspect-ratio:2}
+ .home .cardcopy strong{font-size:18px}
+ .home .tool-label{font-size:14px}
+}
+@media(max-width:720px){
+ .home .welcome{padding:37px 0 21px;gap:32px}
+ .home .collage .print.header-image{border-radius:15px;padding:4px 4px 0;box-shadow:0 2px 0 #2d1a4b,0 6px 0 #be98ff,0 7px 0 1px #402462,0 12px 23px #612e8418}
+ .home .postcard{border-radius:9px}
+ .home .photo-foot{height:40px;padding-right:1px}
+ .home .photo-foot button{width:32px;height:32px}
+ .home .collage .petsticker{width:15%;left:2%}
+ .home .hand{width:55%;height:auto;margin-left:19%;max-width:190px}
+ .home .words .brow{font-size:13px}
+ .home .brow svg{height:17px;width:17px}
+ .home .words h1{margin:4px 0 16px}
+ .home .words p{font-size:16px}
+ .home .start{margin-top:18px}
+ .home .start a{height:45px;font-size:14px;padding-inline:16px}
+ .home .friends{margin-top:20px;gap:15px}
+ .home .friends a{font-size:13px;gap:6px}
+ .home .hd{margin-bottom:14px}
+ .home .hd h2{font-size:24px;letter-spacing:-1px}
+ .home .panel .art{aspect-ratio:1.54}
+ .home .panels{gap:10px}
+ .home .cardcopy{padding:10px 6px 8px}
+ .home .cardcopy strong{font-size:16px}
+ .home .cardcopy strong svg{width:16px}
+ .home .cardcopy>span{font-size:13px;margin-top:4px}
+ .home .tool-label{padding:12px 8px 7px;font-size:16px}
+ .home .linkrow h3{font-size:15px}
+ .home .shelf{margin-bottom:32px}
+ .home .coin{padding:14px}
+ .home .quick{padding:17px 0 20px}
+}
+@media(max-width:374px){
+ .home .start a{padding:0 10px;font-size:13px}
+ .home .panel{padding:4px}
+ .home .cardcopy strong{font-size:14px}
+ .home .cardcopy>span{font-size:12px}
+ .home .hd h2{font-size:21px}
+ .home .linkrow h3{font-size:14px}
+ .home .friends a{font-size:12px}
+}
+
+/* The old stacked dock had a divider above its actions. The inline pair shares the panel. */
+.home .coin .coinbar .dock-cta{border-top:0}
+.home .coin .coinbar .dock-cta::before{content:none}
+.home #make-list .browse-link{justify-content:space-between;gap:0;display:flex;margin:4px 4px 8px}
+.home #make-list .browse-link a{background:var(--wash);padding:10px 14px;justify-content:center;flex:1;border-radius:10px;color:var(--primary);gap:6px;font-size:14px}
+.home #make-list .browse-link a+a{margin-left:8px}
+.home #make-list .browse-link a:hover{background:var(--ink);color:var(--paper);text-decoration:none}
+</style></head>
+<body class="home" id="top"><header id="priceTicker" class="topbar price-ticker"><div class="rail"><a class="homebrand" href="#top"><img src="emo-logo.png" alt="" width="41" height="41"/>Emonad</a>
+ <nav aria-label="Main" id="mainmenu"><div class="bucket"><button type="button" class="path" aria-controls="play-list" aria-expanded="false" data-panel>Games<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+  <div class="drawer" id="play-list" hidden><a class="drop-item" href="arcade.html"><img src="room/sunset-skate.webp" alt="" width="42" height="42"/><span><b>Emo Arcade</b><small>Six browser games</small></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a><a class="drop-item" href="emo-crush/"><img src="emo-crush/emonad-200.webp" alt="" width="42" height="42"/><span><b>Emo Crush</b><small>Match three</small></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a><a class="drop-item" href="flapemonad/"><img src="img/bird.webp" alt="" width="42" height="42"/><span><b>Flap Emonad</b><small>Tap to fly</small></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a><a class="drop-item" href="tarot/"><img src="img/tarot-card.webp" alt="" width="42" height="42"/><span><b>Emo Tarot</b><small>Draw your cards</small></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a><a class="drop-item" href="https://emogotchi.emonad.lol/adopt/" target="_blank" rel="noopener noreferrer"><img src="room/cat.webp" alt="" width="42" height="42"/><span><b>Emogotchi</b><small>Adopt a pet</small></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <a class="list-end" href="chart.html">XP leaderboard<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a></div></div><div class="bucket"><button type="button" class="path" aria-controls="make-list" aria-expanded="false" data-panel>Create<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+  <div class="drawer" id="make-list" hidden><div class="browse-link"><a class="" href="memes.html">Memes</a><a class="" href="gifs.html">GIFs</a></div><a class="drop-item" href="meme-maker.html"><img src="img/studio-clash.webp" alt="" width="42" height="42"/><span><b>Meme Maker</b><small>Make an Emonad meme</small></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a><a class="drop-item" href="https://ai.emonad.lol" target="_blank" rel="noopener noreferrer"><img src="img/studio-catgirl.webp" alt="" width="42" height="42"/><span><b>Emo AI Studio</b><small>Images and video</small></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a class="drop-item" href="https://foundation.emonad.lol/#bloodline" target="_blank" rel="noopener noreferrer"><img src="room/bloodline-mark.png" alt="" width="42" height="42"/><span><b>Bloodline</b><small>Film editing</small></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a class="drop-item" href="https://foundation.emonad.lol/#bloodsynth" target="_blank" rel="noopener noreferrer"><img src="room/Bloodsynth.png" alt="" width="42" height="42"/><span><b>Bloodsynth</b><small>Sound design</small></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a class="drop-item" href="https://foundation.emonad.lol/#laserlab" target="_blank" rel="noopener noreferrer"><img src="room/LaserLab.png" alt="" width="42" height="42"/><span><b>LaserLab</b><small>Code and media</small></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <a class="list-end" href="https://foundation.emonad.lol/" target="_blank" rel="noopener noreferrer">Visit the Foundation<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a></div></div><a class="path" href="ecosystem/">Ecosystem</a><a class="path about" href="about/">About</a><a class="path" href="https://foundation.emonad.lol/" target="_blank" rel="noopener noreferrer">Foundation<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+ <div class="pocket"><a class="msg" href="https://t.me/+8RP7jI5wA3o2N2Fh" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M21.8 3.7 18.6 20c-.2 1.1-.9 1.2-1.8.7l-5.4-4-2.6 2.5c-.3.3-.5.5-1 .5l.4-5.6L18.4 5c.5-.4-.1-.6-.7-.2L5.3 12.6 0 10.9c-1.1-.4-1.1-1.1.3-1.6L20.1 2c1-.4 2 .2 1.7 1.7"/></svg>Telegram</a><span id="compactTheme"></span></div>
+ </nav>
+ <div class="headops"><div class="market">
+ <button type="button" class="quote" title="View market stats" aria-expanded="false" aria-controls="breakdown" data-panel><div aria-hidden="true" class="ticker-logo">
+<svg viewbox="0 0 24 24"><path d="M12 3c-2.599 0-9 6.4-9 9s6.401 9 9 9s9-6.401 9-9s-6.401-9-9-9m-1.402 14.146c-1.097-.298-4.043-5.453-3.744-6.549s5.453-4.042 6.549-3.743c1.095.298 4.042 5.453 3.743 6.549c-.298 1.095-5.453 4.042-6.549 3.743" fill="#836EF9"></path></svg>
+</div><span class="sr-only">$EMO price</span><span class="ticker-value" id="tokenPrice"><span class="ticker-skeleton wide"></span></span><span class="change-badge" id="priceChange"><span class="ticker-skeleton badge"></span></span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+ <div class="drawer" id="breakdown" hidden><div class="quote-title"><b><svg aria-hidden="true" class="monad-logo" viewbox="0 0 24 24"><path d="M12 3c-2.599 0-9 6.4-9 9s6.401 9 9 9s9-6.401 9-9s-6.401-9-9-9m-1.402 14.146c-1.097-.298-4.043-5.453-3.744-6.549s5.453-4.042 6.549-3.743c1.095.298 4.042 5.453 3.743 6.549c-.298 1.095-5.453 4.042-6.549 3.743" fill="#836EF9"></path></svg> $EMO</b><span class="ticker-updated" id="tickerUpdated"></span></div>
+ <div id="mobileQuote"><span>24h change</span><span id="priceMirror"></span></div>
+ <dl><div><dt>Market cap</dt><dd><span class="ticker-value" id="marketCap"><span class="ticker-skeleton"></span></span></dd></div><div><dt>24h volume</dt><dd><span class="ticker-value" id="tickerVolume"><span class="ticker-skeleton"></span></span></dd></div><div><dt>Liquidity</dt><dd><span class="ticker-value" id="tickerLiquidity"><span class="ticker-skeleton"></span></span></dd></div><div><dt>FDV</dt><dd><span class="ticker-value" id="tickerFdv"><span class="ticker-skeleton"></span></span></dd></div></dl>
+ <div class="markets"><a class="" href="stats/">Stats <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a><button type="button" id="quickChart">View chart <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></button></div></div>
+ </div><span id="wideTheme"><button aria-label="Toggle dark and light theme" class="theme-toggle" id="themeToggle">
+<svg aria-hidden="true" class="icon-sun" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+<svg aria-hidden="true" class="icon-moon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+</button></span><span class="emo-auth-host" id="emoAuthSlot"></span>
+ <button type="button" aria-label="Open menu" aria-controls="mainmenu" aria-expanded="false" id="menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+ </div></header>
+<div id="fly-zone"><canvas aria-hidden="true" id="tileCanvas"></canvas><div aria-hidden="true" class="flying-emonad">
+<div class="flying-emonad-fall">
+<div class="flying-emonad-bob">
+<img alt="" id="flyingEmonadImg" src="flapemonad/flap1.PNG"/>
+</div>
+</div>
+</div></div>
+<div class="container bound">
+<main>
+<div class="welcome">
+<div class="words"><div class="brow"><svg aria-hidden="true" class="monad-logo" viewbox="0 0 24 24"><path d="M12 3c-2.599 0-9 6.4-9 9s6.401 9 9 9s9-6.401 9-9s-6.401-9-9-9m-1.402 14.146c-1.097-.298-4.043-5.453-3.744-6.549s5.453-4.042 6.549-3.743c1.095.298 4.042 5.453 3.743 6.549c-.298 1.095-5.453 4.042-6.549 3.743" fill="#836EF9"></path></svg> $EMO <span>on Monad</span></div>
+<h1>Emonad<span class="sr-only"> ($EMO) on Monad</span><svg class="swoop" aria-hidden="true" viewBox="0 0 333 20" fill="none"><path fill="currentColor" d="M2 14Q56 4 128 2C198-1 269 2 324 7Q340 10 325 11Q263 6 226 9Q280 10 302 14Q308 18 295 17Q190 8 16 19L8 18 19 15 2 17Z"/></svg><span class="burst" aria-hidden="true"><svg viewBox="0 0 72 72"><path d="M36 4 32 68M5 35 67 38M14 12l43 51M60 13 10 55" stroke="currentColor" fill="none" stroke-linecap="round" stroke-width="9"/></svg></span></h1>
+<p>Play a game, adopt a pet or make a meme with the purple-haired kid behind $EMO.</p>
+<div class="start"><a class="launch" href="arcade.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 6h10c3 0 4 5 5 11 0 3-2 4-4 2l-3-3H9l-3 3c-2 2-4 1-4-2C3 11 4 6 7 6ZM6 11h4M8 9v4M15 12h.1M18 10h.1"/></svg>Play arcade</a><a class="make" href="meme-maker.html"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 15-1 6 6-1L21 8l-5-5ZM13.5 6l4.5 4.5M4 15l5 5"/></svg>Make a meme</a></div><div class="friends"><a class="follow" href="https://x.com/emonadmeme" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M2 2h6.4l5.1 6.8L19.4 2h2.3l-7.2 8.2L22 22h-6.3L10 14 3 22H.7l8.2-9.5zm3.1 1.7 11.5 16.6h2.4L7.4 3.7Z"/></svg>Follow on X</a><i aria-hidden="true"></i><a class="meet" href="https://t.me/+8RP7jI5wA3o2N2Fh" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M21.8 3.7 18.6 20c-.2 1.1-.9 1.2-1.8.7l-5.4-4-2.6 2.5c-.3.3-.5.5-1 .5l.4-5.6L18.4 5c.5-.4-.1-.6-.7-.2L5.3 12.6 0 10.9c-1.1-.4-1.1-1.1.3-1.6L20.1 2c1-.4 2 .2 1.7 1.7"/></svg>Join Telegram</a></div></div>
+<div class="collage"><div class="print header-image"><div class="postcard">
+ <canvas width="320" height="160" id="nightBoard" role="img" aria-label="Emonad and a black cat look out over the city as a train passes under a pink moon."></canvas>
+ </div><div class="photo-foot"><svg class="hand" role="img" aria-label="i lost it all on day 1" viewBox="-3 -2 223 28" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><g transform="skewX(-6)"><path transform="translate(1 2.0)" d="M3 6Q0 16 4 14M4 1l-.3 1"/><path transform="translate(14 2.98)" d="M1 10C10-4 3-5 1 8Q0 16 5 14"/><path transform="translate(21 2.0)" d="M6 6C-1 5-1 17 5 14Q11 10 6 6Q6 9 10 8"/><path transform="translate(32 2.49)" d="M8 6C4 4-2 8 4 10S7 16 1 14"/><path transform="translate(42 2.98)" d="M5 1Q-1 18 6 13M0 6 8 5"/><path transform="translate(56 2.49)" d="M3 6Q0 16 4 14M4 1l-.3 1"/><path transform="translate(63 2.98)" d="M5 1Q-1 18 6 13M0 6 8 5"/><path transform="translate(77 2.49)" d="M8 7C4 2-3 14 2 14Q6 15 8 6Q6 16 10 14"/><path transform="translate(88 2.98)" d="M1 10C10-4 3-5 1 8Q0 16 5 14"/><path transform="translate(95 2.0)" d="M1 10C10-4 3-5 1 8Q0 16 5 14"/><path transform="translate(108 2.98)" d="M6 6C-1 5-1 17 5 14Q11 10 6 6Q6 9 10 8"/><path transform="translate(119 2.0)" d="M3 6L1 14Q9-2 8 11Q7 16 11 13"/><path transform="translate(137 2.98)" d="M8 7C3 3-3 15 3 14Q8 13 11 0Q6 16 10 14"/><path transform="translate(149 2.0)" d="M8 7C4 2-3 14 2 14Q6 15 8 6Q6 16 10 14"/><path transform="translate(160 2.49)" d="M2 6Q-1 21 9 7C6 25-4 21 2 18L10 13"/><path transform="translate(177 2.0)" d="M0 6L6 1 3 15"/></g><path transform="translate(193 1) rotate(-9 8 9)" d="M9 19C-9 3 2-3 9 7C17-4 26 1 9 19Z" stroke="#9555e9" stroke-width="2.1"/></svg><button type="button" id="motionSwitch" aria-label="Pause rooftop animation" title="Pause animation"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 5 11 7L8 19Z"/></svg></button></div>
+ </div><img hidden id="sitA" alt="" src="room/sit-left-1.png"><img hidden id="sitB" alt="" src="room/sit-left-2.png"><div aria-hidden="true" class="tape"></div>
+ <svg class="scribble" aria-hidden="true" viewBox="0 0 68 50" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M10 37 2 15M26 32 33 4M37 40l22-14"/></svg>
+ <span class="doodle"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2C11 8 9 11 2 12c7 1 9 4 10 10 1-6 3-9 10-10-7-1-9-4-10-10Z"/></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2C11 8 9 11 2 12c7 1 9 4 10 10 1-6 3-9 10-10-7-1-9-4-10-10Z"/></svg></span>
+ <img class="petsticker" src="room/cat.webp" alt="" width="110" height="135"></div>
+</div><section class="shelf" id="play"><div class="hd"><h2><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2C11 8 9 11 2 12c7 1 9 4 10 10 1-6 3-9 10-10-7-1-9-4-10-10Z"/></svg>Featured</h2><a class="" href="ecosystem/">All projects <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a></div><div class="panels"><a class="panel" href="arcade.html"><span class="art arc"><img src="room/sunset-skate.webp" alt=""></span><span class="cardcopy"><strong>Emo Arcade<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></strong><span>Six free games. Play on your phone or desktop.</span></span></a><a class="panel" href="https://emogotchi.emonad.lol/adopt/" target="_blank" rel="noopener noreferrer"><span class="art pets"><img src="room/art-inversebrah.svg" alt=""><img src="room/art.svg" alt=""><img src="room/art-emonad.svg" alt=""></span><span class="cardcopy"><strong>Emogotchi<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></strong><span>Adopt one of five pets. Free to mint, plus gas.</span></span></a><a class="panel" href="https://ai.emonad.lol" target="_blank" rel="noopener noreferrer"><span class="art studio"><img src="img/studio-catgirl.webp" alt=""><img src="img/studio-skate.webp" alt=""><img src="img/studio-clash.webp" alt=""></span><span class="cardcopy"><strong>Emo AI Studio<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></strong><span>Make Emonad images and videos with imgnAI.</span></span></a><a class="panel" href="https://monad.emonad.lol/" target="_blank" rel="noopener noreferrer"><span class="art wing"><img src="room/wing.webp" alt=""></span><span class="cardcopy"><strong>Monad Wing<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></strong><span>Walk through a 3D world built from live Monad data.</span></span></a></div></section><section class="shelf quick"><div class="hd"><h2><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2 4 14h7l-1 8 10-13h-7l1-7Z"/></svg>Daily games</h2><a class="" href="chart.html">XP leaderboard <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a></div><div class="games"><a class="game-card" data-game="emocrush" href="emo-crush/">
+<span class="game-art"><img alt="" height="200" loading="lazy" src="emo-crush/emonad-200.webp" width="200"/></span>
+<span class="game-text">
+<span class="game-name">Emo Crush</span>
+<span class="game-sub">Match-3 · 50 levels</span>
+</span>
+<span class="game-xp">+5 XP</span>
+</a><a class="game-card" data-game="flap" href="flapemonad/">
+<span class="game-art game-art-flap"><img alt="" height="320" loading="lazy" src="img/bird.webp" width="320"/></span>
+<span class="game-text">
+<span class="game-name">Flap Emonad</span>
+<span class="game-sub">Tap to fly</span>
+</span>
+<span class="game-xp">+5 XP</span>
+</a><a class="game-card" data-game="tarot" href="tarot/">
+<span class="game-art game-art-tarot"><img alt="" height="290" loading="lazy" src="img/tarot-card.webp" width="160"/></span>
+<span class="game-text">
+<span class="game-name">Emo Tarot</span>
+<span class="game-sub">22 arcana</span>
+</span>
+<span class="game-xp">+5 XP</span>
+</a></div></section><section id="create" class="shelf"><div class="hd"><h2><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 15-1 6 6-1L21 8l-5-5ZM13.5 6l4.5 4.5M4 15l5 5"/></svg>Creator tools</h2><a class="" href="https://foundation.emonad.lol/" target="_blank" rel="noopener noreferrer">Visit the Foundation <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a></div><div class="tools"><a class="tool" href="https://foundation.emonad.lol/#bloodline" target="_blank" rel="noopener noreferrer"><span class="shot"><img src="room/bloodline-butterfly.jpg" loading="lazy" alt="Bloodline"><span><img src="room/bloodline-mark.png" alt=""><img src="room/bloodline-ivory.png" alt=""></span></span><span class="tool-label">Film editing<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></span></a><a class="tool" href="https://foundation.emonad.lol/#bloodsynth" target="_blank" rel="noopener noreferrer"><span class="shot"><img src="room/Bloodsynth.png" loading="lazy" alt="Bloodsynth"></span><span class="tool-label">Sound design<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></span></a><a class="tool" href="https://foundation.emonad.lol/#laserlab" target="_blank" rel="noopener noreferrer"><span class="shot"><img src="room/LaserLab.png" loading="lazy" alt="LaserLab"></span><span class="tool-label">Code and media<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></span></a></div></section><section class="shelf" id="directory"><div class="hd"><h2><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h5v5H5zM14 5h5v5h-5zM5 14h5v5H5zM14 14h5v5h-5z"/></svg>Quick links</h2><a class="" href="games/">Game guides <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a></div>
+<div class="resources"><div class="linkrow"><h3>Make something</h3><div><a class="" href="meme-maker.html">Meme Maker<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a><a class="" href="https://ai.emonad.lol" target="_blank" rel="noopener noreferrer">AI Studio<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a class="" href="/prompter">Emonad Prompter<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a><a class="" href="/game-assets.html">Pixel Pack<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a><a class="" href="/media-kit">Media kit<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a></div></div><div class="linkrow"><h3>Explore</h3><div><a class="" href="memes.html">Memes<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a><a class="" href="gifs.html">GIFs<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a><a class="" href="https://monad.emonad.lol/" target="_blank" rel="noopener noreferrer">Monad Wing<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a class="" href="https://chromewebstore.google.com/detail/emo-meme-picker/fhabdopcgbnnijmbmhfijlohheipckoe" target="_blank" rel="noopener noreferrer">Emo Extension<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a class="" href="https://chromewebstore.google.com/detail/emo-theme/hlhjidmdpgiigmjobbaalnnjgpmkipin" target="_blank" rel="noopener noreferrer">Chrome Theme<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div></div><div class="linkrow"><h3>Community</h3><div><a class="" href="https://x.com/emonadmeme" target="_blank" rel="noopener noreferrer">X<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a class="" href="https://www.instagram.com/emonadmeme/" target="_blank" rel="noopener noreferrer">Instagram<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a class="" href="https://www.tiktok.com/@emonadmeme" target="_blank" rel="noopener noreferrer">TikTok<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a class="" href="https://t.me/+8RP7jI5wA3o2N2Fh" target="_blank" rel="noopener noreferrer">Telegram<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a class="" href="chart.html">XP Leaderboard<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a></div></div><div class="linkrow"><h3>About $EMO</h3><div><a class="" href="/about/">About<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a><a class="" href="/ecosystem/">Ecosystem<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a><a class="" href="/tokenomics/">Tokenomics<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a><a class="" href="/stats/">Stats<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a><a class="" href="/transparency/">Transparency<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a></div></div></div>
+</section>
+<section class="coin" id="emo"><div class="coinbar"><h2><svg aria-hidden="true" class="monad-logo" viewbox="0 0 24 24"><path d="M12 3c-2.599 0-9 6.4-9 9s6.401 9 9 9s9-6.401 9-9s-6.401-9-9-9m-1.402 14.146c-1.097-.298-4.043-5.453-3.744-6.549s5.453-4.042 6.549-3.743c1.095.298 4.042 5.453 3.743 6.549c-.298 1.095-5.453 4.042-6.549 3.743" fill="#836EF9"></path></svg> $EMO</h2><div class="contract-section animate-in" style="animation-delay:0.51s">
+<div aria-label="Copy contract address to clipboard" class="contract-address" id="contractAddress" role="button" tabindex="0">
+<span id="contractText"><span class="contract-full">0x81A224F8A62f52BdE942dBF23A56df77A10b7777</span><span class="contract-short">0x81A2...7777</span></span>
+<svg aria-hidden="true" class="copy-icon" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="14"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+</div>
+<div aria-label="Live on Monad network" class="monad-badge">
+<svg aria-hidden="true" class="monad-logo" viewbox="0 0 24 24"><path d="M12 3c-2.599 0-9 6.4-9 9s6.401 9 9 9s9-6.401 9-9s-6.401-9-9-9m-1.402 14.146c-1.097-.298-4.043-5.453-3.744-6.549s5.453-4.042 6.549-3.743c1.095.298 4.042 5.453 3.743 6.549c-.298 1.095-5.453 4.042-6.549 3.743" fill="#836EF9"></path></svg>
+<span class="live-indicator">
+<span aria-hidden="true" class="dot"></span>
           Live on Monad
         </span>
-      </div>
-      <button class="share-btn" id="shareBtn" aria-label="Share this page">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+</div>
+<button aria-label="Share this page" class="share-btn" id="shareBtn">
+<svg aria-hidden="true" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="14"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path><polyline points="16 6 12 2 8 6"></polyline><line x1="12" x2="12" y1="2" y2="15"></line></svg>
         Share
       </button>
-    </div>
-
-    <nav class="hub-resources" aria-label="Player and creator guides"><a href="/games/">Game guides</a><a href="/game-assets.html">Pixel Pack</a><a href="/media-kit">Media kit</a></nav>
-    <nav class="hub-resources" aria-label="About Emonad"><a href="/about/">About</a><a href="/ecosystem/">Ecosystem</a><a href="/tokenomics/">Tokenomics</a><a href="/stats/">Stats</a><a href="/transparency/">Transparency</a></nav>
-    <footer class="footer animate-in" style="animation-delay:0.56s">
-      <a href="https://x.com/emonadmeme" target="_blank" rel="noopener noreferrer">X</a>
-      <span class="footer-dot">·</span>
-      <a href="https://www.instagram.com/emonadmeme/" target="_blank" rel="noopener noreferrer">Instagram</a>
-      <span class="footer-dot">·</span>
-      <a href="https://www.tiktok.com/@emonadmeme" target="_blank" rel="noopener noreferrer">TikTok</a>
-      <span class="footer-dot">·</span>
-      <a href="https://t.me/+8RP7jI5wA3o2N2Fh" target="_blank" rel="noopener noreferrer">Telegram</a>
-      <span class="footer-dot">·</span>
-      <span>the emo memecoin of crypto</span>
-    </footer>
-    <p class="footer-publisher" style="text-align:center;font-size:11px;opacity:0.8;margin:8px 0 0;pointer-events:auto">
-      <a href="https://emoverse.emonad.lol/" target="_blank" rel="noopener">The Emoverse</a> video game is developed and published by <a href="https://foundation.emonad.lol/" target="_blank" rel="noopener noreferrer">The Emonad Foundation</a>
+</div><div class="primary-actions dock-cta">
+<a class="btn-primary" href="https://pump.fun/coin/0x81A224F8A62f52BdE942dBF23A56df77A10b7777?share" rel="noopener noreferrer" target="_blank">Buy $EMO</a>
+<button class="btn-primary btn-primary-outline" id="chartBtn" type="button">Chart</button>
+</div></div>
+<div class="venues"><a class="" href="https://nad.fun/tokens/0x81A224F8A62f52BdE942dBF23A56df77A10b7777" target="_blank" rel="noopener noreferrer">Nad.fun<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a class="" href="https://dex.dirol.io/token/0x81a224f8a62f52bde942dbf23a56df77a10b7777" target="_blank" rel="noopener noreferrer">Dirol<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a class="" href="https://pump.fun/coin/0x81A224F8A62f52BdE942dBF23A56df77A10b7777?share" target="_blank" rel="noopener noreferrer">Pump.fun<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a class="" href="https://fomo.family/tokens/monad/0x81a224f8a62f52bde942dbf23a56df77a10b7777" target="_blank" rel="noopener noreferrer">Fomo<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a class="" href="https://dexscreener.com/monad/0x714a2694c8d4f0b1bfba0e5b76240e439df2182d" target="_blank" rel="noopener noreferrer">DEX<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a class="" href="https://opensea.io/token/monad/0x81a224f8a62f52bde942dbf23a56df77a10b7777?timeframe=all_time&candleSize=one_day" target="_blank" rel="noopener noreferrer">OpenSea<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div></section>
+</main>
+<div class="endrow"><a class="homebrand" href="#top"><img src="emo-logo.png" alt="" width="41" height="41"/>Emonad</a><footer class="footer animate-in" style="animation-delay:0.56s">
+<a href="https://x.com/emonadmeme" rel="noopener noreferrer" target="_blank">X</a>
+<span class="footer-dot">·</span>
+<a href="https://www.instagram.com/emonadmeme/" rel="noopener noreferrer" target="_blank">Instagram</a>
+<span class="footer-dot">·</span>
+<a href="https://www.tiktok.com/@emonadmeme" rel="noopener noreferrer" target="_blank">TikTok</a>
+<span class="footer-dot">·</span>
+<a href="https://t.me/+8RP7jI5wA3o2N2Fh" rel="noopener noreferrer" target="_blank">Telegram</a>
+<span class="footer-dot">·</span>
+<span>the emo memecoin of crypto</span>
+</footer><a class="back" href="#top"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></div><p class="footer-publisher" style="text-align:center;font-size:11px;opacity:0.8;margin:8px 0 0;pointer-events:auto">
+<a href="https://emoverse.emonad.lol/" rel="noopener" target="_blank">The Emoverse</a> video game is developed and published by <a href="https://foundation.emonad.lol/" rel="noopener noreferrer" target="_blank">The Emonad Foundation</a>
       · <a href="privacy.html">Site privacy</a>
-      · <a href="https://emoverse.emonad.lol/privacy" target="_blank" rel="noopener">Game privacy</a>
+      · <a href="https://emoverse.emonad.lol/privacy" rel="noopener" target="_blank">Game privacy</a>
       · <a href="mailto:emonad@emonad.lol">emonad@emonad.lol</a>
-    </p>
-  </div>
-
-  <script>
+</p></div>
+<div aria-label="Price chart" aria-modal="true" class="modal-overlay" id="chartModal" role="dialog">
+<div class="modal-content">
+<div class="modal-spinner" id="chartSpinner"></div>
+<button aria-label="Close chart" class="modal-close" id="chartClose">×</button>
+<iframe allowfullscreen="" id="chartFrame" sandbox="allow-scripts allow-same-origin allow-forms allow-popups" src="" title="DEXScreener price chart"></iframe>
+</div>
+</div><div aria-hidden="true" class="scroll-hint" id="scrollHint">
+<svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20"><polyline points="6 9 12 15 18 9"></polyline></svg>
+</div><script>
     // ── Falling emo-crush tiles with live-animated faces (ported from emo-crush) ──
     (function() {
       if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -2455,9 +2983,7 @@
       }
       setTimeout(safeStart, 2500);
     })();
-  </script>
-
-  <script>
+  </script><script>
     (function() {
       var flapFrames = ['flapemonad/flap1.PNG', 'flapemonad/flap2.PNG', 'flapemonad/flap3.PNG'];
       var deathFrame = 'flapemonad/die1.PNG';
@@ -2590,9 +3116,7 @@
       });
       setTimeout(bootBird, 2500);
     })();
-  </script>
-
-  <script type="module">
+  </script><script type="module">
     import EmoProfile from './emo-profile.js';
 
     // Game cards go live once you're signed in: your best per game + a
@@ -2634,24 +3158,7 @@
     EmoProfile.init({ page: 'emo' })
       .then(() => { EmoProfile.mount('#emoAuthSlot'); syncGameCards(); })
       .catch(err => console.warn('EmoProfile init failed:', err));
-  </script>
-
-  <!-- Chart Modal -->
-  <div class="modal-overlay" id="chartModal" role="dialog" aria-label="Price chart" aria-modal="true">
-    <div class="modal-content">
-      <div class="modal-spinner" id="chartSpinner"></div>
-      <button class="modal-close" id="chartClose" aria-label="Close chart">&times;</button>
-      <iframe id="chartFrame" src="" allowfullscreen sandbox="allow-scripts allow-same-origin allow-forms allow-popups" title="DEXScreener price chart"></iframe>
-    </div>
-  </div>
-
-
-  <!-- Scroll Hint (mobile) -->
-  <div class="scroll-hint" id="scrollHint" aria-hidden="true">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-  </div>
-
-  <script>
+  </script><script>
     // ── Smart Price Formatting ──
     function formatPrice(price) {
       if (price >= 1) return '$' + price.toFixed(2);
@@ -2929,12 +3436,7 @@
         }
       }, { passive: true });
     })();
-  </script>
-
-  <!-- Particle Grid Background -->
-  <canvas id="particleGrid" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none;" aria-hidden="true"></canvas>
-
-  <script>
+  </script><canvas aria-hidden="true" id="particleGrid" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none;"></canvas><script>
     (function() {
       if (window.innerWidth < 768) return;
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -3057,18 +3559,13 @@
       resize();
       animate();
     })();
-  </script>
-
-  <!-- Page Transition Overlay -->
-  <div class="page-transition" id="pageTransition" aria-hidden="true">
-    <div class="pt-overlay"></div>
-    <div class="pt-logo">
-      <div class="pt-glow"></div>
-      <svg viewBox="0 0 24 24"><path fill="#836EF9" d="M12 3c-2.599 0-9 6.4-9 9s6.401 9 9 9s9-6.401 9-9s-6.401-9-9-9m-1.402 14.146c-1.097-.298-4.043-5.453-3.744-6.549s5.453-4.042 6.549-3.743c1.095.298 4.042 5.453 3.743 6.549c-.298 1.095-5.453 4.042-6.549 3.743"/></svg>
-    </div>
-  </div>
-
-  <script>
+  </script><div aria-hidden="true" class="page-transition" id="pageTransition">
+<div class="pt-overlay"></div>
+<div class="pt-logo">
+<div class="pt-glow"></div>
+<svg viewbox="0 0 24 24"><path d="M12 3c-2.599 0-9 6.4-9 9s6.401 9 9 9s9-6.401 9-9s-6.401-9-9-9m-1.402 14.146c-1.097-.298-4.043-5.453-3.744-6.549s5.453-4.042 6.549-3.743c1.095.298 4.042 5.453 3.743 6.549c-.298 1.095-5.453 4.042-6.549 3.743" fill="#836EF9"></path></svg>
+</div>
+</div><script>
     // ── Page Transition for internal links ──
     (function() {
       const transition = document.getElementById('pageTransition');
@@ -3135,10 +3632,7 @@
         }, 820);
       });
     })();
-  </script>
-
-  <!-- Mouse Glow Effect -->
-  <script>
+  </script><script>
     (function() {
       if (window.innerWidth < 768) return;
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -3157,7 +3651,336 @@
       document.documentElement.addEventListener('mouseleave', () => { glow.style.opacity = '0'; });
       document.documentElement.addEventListener('mouseenter', () => { glow.style.opacity = '1'; });
     })();
-  </script>
+  </script><script>
+(()=>{
+const header=document.querySelector('#priceTicker');
+const trigger=header.querySelector('#menu'), nav=header.querySelector('#mainmenu');
+const mobile=matchMedia('(max-width:960px)'),compact=matchMedia('(max-width:600px)');
+const panels=[...header.querySelectorAll('[data-panel]')];
+const region=b=>document.getElementById(b.getAttribute('aria-controls'));
+let shown=null;
+function toggle(el,open){
+ el.setAttribute('aria-expanded',String(open));
+ if(el===trigger){
+  el.setAttribute('aria-label',open?'Close menu':'Open menu');
+  nav.classList.toggle('open',open);
+ }else region(el).hidden=!open;
+}
+function closePanel(focus=false){
+ const old=shown;if(!old)return;
+ toggle(old,false);shown=null;
+ if(focus)old.focus({preventScroll:true})
+}
+function closeAll(){
+ closePanel();toggle(trigger,false)
+}
+function rearrange(){
+ closeAll();
+ document.getElementById(compact.matches?'compactTheme':'wideTheme').append(header.querySelector('#themeToggle'))
+}
+trigger.onclick=()=>{
+ const opening=!nav.classList.contains('open');
+ closePanel();toggle(trigger,opening);
+ if(opening)nav.querySelector('.path').focus({preventScroll:true})
+};
+panels.forEach(btn=>{
+ btn.onclick=()=>{
+  const open=btn!==shown;
+  closePanel();
+  if(open){
+   if(!nav.contains(btn))toggle(trigger,false);
+   toggle(btn,true);shown=btn;
+   if(mobile.matches&&nav.contains(btn))btn.scrollIntoView({block:'nearest'});
+  }
+ }
+ btn.addEventListener('keydown',e=>{
+  if(e.key==='ArrowDown'){
+   e.preventDefault();if(btn!==shown)btn.click();
+   region(btn).querySelector('a,button')?.focus()
+  }
+ })
+});
+document.addEventListener('keydown',e=>{
+ if(e.key!=='Escape')return;
+ if(shown)closePanel(true);
+ else if(nav.classList.contains('open')){toggle(trigger,false);trigger.focus()}
+});
+document.addEventListener('click',e=>{
+ if(!header.contains(e.target)||e.target.closest('a'))closeAll();
+ else if(!e.target.closest('[data-panel],#menu,.drawer,#themeToggle'))closeAll()
+});
+document.addEventListener('focusin',e=>{
+ if(!header.contains(e.target))closeAll();
+ else if(shown && !(mobile.matches&&nav.contains(e.target)) && !shown.parentElement.contains(e.target))closePanel()
+});
+const quick=header.querySelector('#quickChart');
+quick.onclick=()=>{closeAll();header.querySelector('.quote').focus({preventScroll:true});document.querySelector('#chartBtn').click()};
+const change=header.querySelector('#priceChange'),mirror=header.querySelector('#priceMirror');
+function price(){mirror.textContent=change.textContent||'—';mirror.className=change.className}
+new MutationObserver(price).observe(change,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['class']});price();
+mobile.addEventListener('change',rearrange);compact.addEventListener('change',rearrange);rearrange();
+document.querySelector('.back').setAttribute('aria-label','Back to top');
 
-</body>
-</html>
+})();
+</script><script>
+(()=>{
+// Original pixel skyline layers are drawn once. Only the lights, stars and sprite change.
+const board=document.getElementById('nightBoard'), g=board.getContext('2d');
+g.imageSmoothingEnabled=false;
+const bg=document.createElement('canvas');bg.width=320;bg.height=160;
+
+const pen=bg.getContext('2d');
+pen.imageSmoothingEnabled=false;
+const rect=(x,y,w,h,col)=>{pen.fillStyle=col;pen.fillRect(Math.round(x),Math.round(y),w,h)};
+const dot=(x,y,col)=>rect(x,y,1,1,col);
+let seed=99;
+function roll(n){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(n*seed/4294967296)}
+function line(x,y,x1,y1,c){let n=Math.max(Math.abs(x-x1),Math.abs(y-y1));for(let i=0;i<=n;i++)dot(x+(x1-x)*i/n,y+(y1-y)*i/n,c)}
+function wash(y,y2,palette){let b=pen.createLinearGradient(0,y,0,y2);for(const [p,c] of palette)b.addColorStop(p,c);return b}
+function halo(x,y,r,c){
+ let g=pen.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,c);g.addColorStop(1,c.slice(0,7)+'00');rect(x-r,y-r,r*2,r*2,g)
+}
+function disc(x,y,r,c){
+ for(let a=-r;a<=r;a++){let w=Math.round(Math.sqrt(r*r-a*a));rect(x-w,y+a,w*2+1,1,c)}
+}
+rect(0,0,320,160,wash(0,131,[[0,'#120d32'],[.28,'#331957'],[.56,'#67318a'],[.78,'#bf4dab'],[.98,'#fb89a7']]));
+halo(239,70,128,'#ba6de6cb');
+halo(83,62,121,'#1c0b4096');
+for(let i=0;i<137;i++){
+ let x=roll(320),y=roll(98);if(x<176 && y>=84)y-=56;
+ dot(x,y,['#fff3ff87','#ffd6ff42','#e2a3ff70','#fff6e8be'][roll(4)])
+}
+for(const [x,y,r] of [[28,31,1],[115,16,1],[153,35,2],[195,11,1],[12,76,1],[300,38,1],[180,87,1],[52,9,1],[74,33,1]]){
+ halo(x,y,6,'#fc9aff7f');rect(x-r,y,r*2+1,1,'#ecc0ff');rect(x,y-r,1,r*2+1,'#ffd9ff');dot(x,y,'white')
+}
+for(const [x,y,len] of [[76,23,30],[159,29,49],[179,34,13]]){
+ for(let i=0;i<len;i++){pen.globalAlpha=(1-i/len)**1.8;dot(x+i,y-i*.48,'#ffd2fe')}
+ pen.globalAlpha=1;dot(x-1,y,'white');halo(x,y,4,'#ffd9fe66')
+}
+halo(244,64,90,'#ff9cecce');disc(244,64,57,'#ffb4ff18');disc(244,64,53,'#f9bafa3b');disc(244,64,50,'#ffe8ff');
+disc(244,64,49,wash(12,102,[[0,'#fffaea'],[.35,'#ffe6e0'],[.67,'#ffbad7'],[1,'#ff7fb5']]));
+// Pixel clouds lit by moonrise
+for(const [x,y,w,c] of [[163,59,54,'#ffceeb86'],[274,54,61,'#ffdeeb85'],[143,78,76,'#ff8ccead'],[268,67,72,'#ffb5dccf'],[-20,85,56,'#c366be99'],[-14,40,45,'#6f3b9266'],[130,102,58,'#f386d580'],[170,89,72,'#ffaaeb7f'],[274,91,58,'#f481bfd2']]){
+ rect(x,y,w,1,c);rect(x+8,y-1,Math.floor(w*.6),1,c);rect(x+14,y-2,Math.floor(w*.23),1,c);rect(x+23,y+2,Math.floor(w*.6),1,c)
+}
+function block(x,y,w,face,rim,light,dark,pitch){
+ rect(x,y,w,160-y,face);rect(x,y,w,1,rim);rect(x+w-2,y+1,2,160-y,dark);
+ if(roll(3)){rect(x+2,y-2,Math.floor(w*.43),2,face);rect(x+2,y-2,Math.floor(w*.43),1,rim)}
+ if(!roll(3)){let h=roll(9)+3;if(x<163)h=Math.min(h,Math.max(y-101,0));rect(x+3,y-h,1,h,face);dot(x+3,y-h,rim)}
+ for(let j=y+3;j<158;j+=pitch+2){
+  for(let i=x+2;i<x+w-pitch;i+=pitch+1){
+   if(roll(6)<2)continue;
+   let c=light[roll(light.length)];
+   rect(i,j,pitch-1,roll(2)+1,c)
+  }
+ }
+}
+for(let x=-3;x<320;){
+ let w=5+roll(10);let y=105+roll(19)-Math.floor(11*Math.sin(x*.042+1));
+ block(x,y,w,'#693681','#dd77c1',['#a241a0','#9d4d9c','#fb91c3','#7c3992'],'#603077',2);x+=w-1
+}
+for(let x=-8;x<320;){
+ let w=10+roll(16),y=114+roll(15)-Math.floor(13*Math.sin(x*.035+1));
+ block(x,y,w,'#391d61','#904794',['#6b3281','#9f449c','#612e78','#ed74ae','#5b2b71'],'#301c56',3);x+=w+roll(3)
+}
+// Signal tower
+const tower='#30174f';
+rect(187,97,7,26,tower);rect(185,96,11,2,tower);rect(188,90,5,8,tower);rect(190,75,1,16,tower);
+for(let i=0;i<3;i++){rect(189,79+i*4,3,1,tower);rect(188,100+i*5,4,2,'#f963ab')}
+halo(190,75,6,'#ff219cad');dot(190,75,'#ffe9e4')
+for(let x=-9;x<320;){
+ let w=14+roll(22),y=128+roll(15)-Math.floor(7*Math.sin(x*.032+1.3));
+ block(x,y,w,'#190f34','#482867',['#502469','#3e1f60','#df458b','#ffbb99','#2a1a4a','#421d56'],'#140f2d',3);x+=w-1
+}
+// Power lines between the rooftops.
+function cable(x,y,x2,y2,bow,c){
+ for(let i=x;i<=x2;i++){let u=(i-x)/(x2-x);dot(i,y+u*(y2-y)+bow*4*u*(1-u),c)}
+}
+const iron='#120d26';
+for(let [x,y] of [[22,108],[152,114],[313,75]]){
+ rect(x,y,2,160-y,iron);rect(x-6,y+3,15,1,iron);rect(x-4,y+6,11,1,iron);
+ for(let a of [-5,-2,3,7])rect(x+a,y+1,1,2,iron);
+}
+for(let delta of [0,3]){
+ cable(-26,91+delta,17,109+delta,5,iron);cable(17,109+delta,147,115+delta,13+delta,iron);
+ cable(147,115+delta,308,76+delta,13+delta*1.5,iron);cable(308,76+delta,340,72+delta,2,iron)
+}
+cable(29,109,159,115,22,iron);cable(159,115,320,76,24,iron);
+block(-2,142,37,'#0d0a1b','#542861',['#261432','#522054','#ff63bb'],'#170f25',4);
+block(35,151,41,'#0e0b20','#56285c',['#2c1839','#2e1d51','#ff87c0'],'#170f25',4);
+block(126,146,79,'#0f0b1e','#56235d',['#18102c','#2f1442','#ff4e98'],'#170f25',4);
+// The near roof is drawn one pixel at a time to keep its edge aligned with the seated pose.
+rect(234,126,86,34,'#100c20');rect(231,126,89,6,'#1c1131');rect(231,126,89,1,'#f69dda');
+rect(231,127,89,2,'#823b87');rect(231,129,89,1,'#452458');rect(234,133,86,1,'#311838');rect(234,134,1,26,'#723471');
+for(let y=136;y<160;y+=6)for(let x=235+roll(8);x<320;x+=12){rect(x,y,11,4,['#1a102c','#150f28','#140e21','#180f28'][roll(4)])}
+rect(236,126,24,2,'#1d102d');
+// A little rooftop cat.
+const cat=['.#........#.....','##.......##.....','####...####.....','###########.....','###########.....','#p###p#####.....','###########.....','.#########......','..#######.......','..mmmmmmm.......','...#######......','...########.....','..##########....','..##########...#','..##########...#','..##########..##','..##########.##.','.#############..'];
+cat.forEach((r,y)=>[...r].forEach((v,x)=>{if(v!=='.')dot(x+280,y+108,v==='#'?'#110c20':v==='m'?'#d83f94':'#ffdd9d')}));
+rect(279,126,19,1,'#401b4e');
+
+// Low rooftop on the near side of town.
+function neon(x,y,rows,color){
+ pen.save();pen.shadowColor=color;pen.shadowBlur=7;
+ for(let pass=0;pass<2;pass++){
+  rows.forEach((r,j)=>[...r].forEach((k,i)=>{if(k==='#')rect(x+i*3,y+j*3,3,3,pass?'#fff1fc':color)}));
+  pen.shadowBlur=3;
+ }
+ pen.restore()
+}
+for(let x=0;x<122;x+=83)block(x-11,112,83,'#170d2c','#ff9cc8',['#452467','#421b5b','#fc568f','#ffa96c','#bc378e'],'#130e28',4);
+rect(11,100,86,60,'#171026');rect(11,100,85,1,'#ff89b1');rect(11,102,85,2,'#753960');
+for(let i=0;i<8;i++)for(let j=0;j<4;j++){rect(14+10*i,110+j*13,7,8,'#321335');rect(15+10*i,111+j*13,5,5,['#ff9d66','#9e345f','#391939','#f77681','#54245c'][roll(5)])}
+rect(23,81,2,19,'#1a112c');rect(86,81,2,19,'#1a112c');
+rect(14,67,82,29,'#271536');rect(15,68,80,27,'#73316b');rect(16,69,78,25,'#321335');
+neon(20,74,['####.#...#.####','#....##.##.#..#','###..#.#.#.#..#','#....#...#.#..#','####.#...#.####'],'#ff3877');
+neon(70,75,['.#.#.','#####','#####','.###.','..#..'],'#ff396a');
+for(let i=0;i<6;i++)rect(19+11*i,91,6,1,'#d04997')
+for(let i=0;i<34;i++){let x=roll(216),y=124+roll(36);rect(x,y,1+roll(2),1,roll(2)?'#8d4996':'#f085a9')}
+// Detail on the moon and distant tower rooftops.
+function bevelCloud(x,y,w,c){
+ rect(x,y,w,1,c);rect(x+5,y-1,Math.floor(w*.66),1,c);rect(x+12,y-2,Math.floor(w*.28),1,c);
+ rect(x+17,y+2,Math.floor(w*.35),1,c);
+}
+for(const [x,y,w,ink] of [[18,61,41,'#e99ce86e'],[38,58,33,'#d88deb55'],[120,47,45,'#fdc8ef52'],[0,55,33,'#c288ed57'],[266,44,48,'#fff0e6ac'],[205,71,34,'#ffbcdec9'],[295,49,27,'#ffc8eec7']])bevelCloud(x,y,w,ink);
+// Rooftop air conditioner and aerial, with faint light on the western edge.
+rect(2,79,2,36,'#21102e');rect(0,80,11,1,'#281139');rect(0,83,9,1,'#281139');
+rect(11,97,10,3,'#361838');rect(11,97,10,1,'#fc7698');
+rect(32,98,45,2,'#4a224b');rect(28,97,55,1,'#341638');
+for(let i=0;i<10;i++)rect(34+i*4,98,2,1,'#9d4677');
+halo(56,83,52,'#fc368c29');
+for(let k=0;k<7;k++)for(let i=0;i<4;i++){
+ const x=15+k*10,y=111+i*13;
+ rect(x,y+5,5,1,'#9e376761');rect(x+2,y,1,6,'#2d1532a5')
+}
+for(const [x,y,r] of [[60,41,2],[87,56,1],[149,10,1],[302,23,2],[200,39,1],[102,29,1]]) {
+ halo(x,y,6,'#ff79f876');rect(x-r,y,2*r+1,1,'#ffe4ff');rect(x,y-r,1,2*r+1,'#fff4fc')
+}
+// The last train runs over a narrow viaduct, between the buildings.
+rect(96,134,136,6,'#241033');rect(96,134,136,1,'#ffacb0');
+rect(96,136,136,1,'#703166');rect(96,139,136,1,'#0f0b20');
+for(let i=100;i<225;i+=22){
+ rect(i,140,4,22,'#170d24');rect(i+3,140,1,22,'#703462');
+ for(let j=0;j<5;j++)rect(i-5+j,140+j,14-2*j,1,'#160d25')
+}
+rect(108,141,90,2,'#2a163d');rect(123,143,24,1,'#fc7489');
+for(let i=0;i<11;i++)rect(140+7*i,147+(i%3)*4,3,1,i%3?'#76376c':'#f2778c');
+const frames=[document.getElementById('sitA'),document.getElementById('sitB')];
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const pause=document.getElementById('motionSwitch');
+const stars=[[20,27],[135,19],[184,37],[108,52],[282,14],[44,43],[312,44],[84,10],[124,71],[152,62],[56,14],[115,16],[74,33],[302,23],[60,41]];
+function fill(x,y,w,h,c){g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),w,h)}
+function glint(x,y,r,c){
+ fill(x-r,y,2*r+1,1,c);fill(x,y-r,1,2*r+1,c)
+}
+function train(ms){
+ g.save();g.beginPath();g.rect(96,117,135,17);g.clip();
+ const move=(ms+2300)%15500;
+ if(move<9050){
+  const front=Math.round(96+move/31);
+  for(let i=0;i<4;i++){
+   const x=front-36-37*i;
+   fill(x,130,38,3,'#1b1026');fill(x,124,36,8,'#321849');fill(x+1,123,34,1,'#efa6d4');fill(x,129,36,1,'#f54d91');fill(x+3,122,11,1,'#782f68');
+   for(let j=0;j<6;j++){
+    fill(x+2+5*j,125,4,3,['#ffd0af','#ffc981','#de668b','#ffa76c'][(j+3*i)%4]);
+    if(j===4||j===i)fill(x+4+j*5,126,1,2,'#85355a');
+   }
+   fill(x+32,125,3,3,'#fee2cf');fill(x+35,126,1,4,'#ea7095');
+  }
+  g.shadowBlur=4;g.shadowColor='#ffc661';fill(front-2,129,3,2,'#fff8be');
+ }
+ g.restore()
+}
+function meteor(ms,x,y,distance){
+ if(ms<0||ms>1240)return;
+ for(let i=0;i<34;i++){
+  const v=ms/920-i*.009;
+  if(v<0||v>1)continue;
+  g.globalAlpha=(1-i/36)*Math.sin(v*Math.PI);
+  const u=x-Math.round(distance*v),h=y+Math.round(distance*v*.43);
+  if(!i)glint(u,h,1,'#fff4f9');else fill(u,h,2,1,'#ffc9ef')
+ }
+ g.globalAlpha=1
+}
+function heart(x,y,c){
+ fill(x+1,y,2,1,c);fill(x+4,y,2,1,c);fill(x,y+1,7,2,c);
+ fill(x+1,y+3,5,1,c);fill(x+2,y+4,3,1,c);fill(x+3,y+5,1,1,c)
+}
+let seen=true,paused=reduced.matches,elapsed=0,last=0,timer=0,wish=-5000;
+function paint(ms){
+ g.drawImage(bg,0,0);
+ for(let i=0;i<stars.length;i++){
+  const [x,y]=stars[i],pulse=Math.sin(ms*.002+i*1.94);
+  g.globalAlpha=.66+.33*pulse;glint(x,y,pulse>.94?2:pulse>.45?1:0,'#fffbd3');
+ }
+ g.globalAlpha=1;
+ // Thin banks of clouds slide past the moon.
+ const drift=Math.round(9*Math.sin(ms/10400));
+ for(const [x,y,w] of [[174,48,48],[280,39,43],[106,75,35],[1,53,47]]){
+  fill(x+drift,y,w,1,'#ffd6f050');fill(x+drift+9,y-1,Math.floor(w*.51),1,'#ffd6f046')
+ }
+ meteor(ms%9100-750,162,4,98);
+ meteor(ms%16400-5400,304,6,63);
+ // Slow window lights and a blinking beacon. Keep the sign steady.
+ const t=(Math.sin(ms*.003)+1)*.5;
+ g.save();
+ g.shadowBlur=6;g.shadowColor='#ff2177';
+ g.globalAlpha=.35+.58*t;fill(190,74,1,2,'#ffffcb');
+ g.globalAlpha=.3+.45*t;
+ for(let row=0;row<5;row++){
+  const chars=['.#.#.','#####','#####','.###.','..#..'][row];
+  for(let k=0;k<5;k++)if(chars[k]==='#')fill(70+3*k,75+row*3,3,3,'#ff5e87');
+ }
+ for(let i=0;i<9;i++){
+  const x=15+10*((i*5+1)%8),y=111+13*(i%4);
+  g.globalAlpha=Math.max(0,Math.sin(ms*.00091+2*i)*.65);
+  fill(x,y,2,5,'#ffbc8c');fill(x+3,y,2,5,'#ffbc8c')
+ }
+ g.restore();train(ms);
+ const sprite=frames[Math.floor(ms/1250)%2];
+ if(sprite.complete&&sprite.naturalWidth)g.drawImage(sprite,164,6,152,156);
+ // A little tail flick and a blink, every few seconds.
+ if(ms%5200>4900)fill(281,113,6,1,'#110c20');
+ const wag=Math.sin(ms/720);
+ if(wag>.32){
+  g.drawImage(bg,303,117,4,6,295,119,4,6);
+  fill(293,124,2,1,'#110c20');fill(294,122,2,2,'#110c20');
+  if(wag>.8)fill(293,121,2,2,'#110c20');else fill(295,120,1,3,'#110c20')
+ }
+ // A handful of petals in the breeze.
+ for(let i=0;i<10;i++){
+  const n=ms*.000063+i*.191, x=321-((n*264+61*i)%340), y=28+Math.floor((n*41+i*19)%124)+Math.sin(n*19)*5;
+  if((x>13&&x<95&&y>65&&y<96)||(x>215&&x<264&&y>51&&y<120))continue;
+  const tint=i%2?'#ffb0d7':'#ffa1cb';
+  g.globalAlpha=.55+.36*Math.sin(n*12)**2;fill(x,y,2,1,tint);fill(x+Math.sin(n*29),y+1,1,1,'#ff81b7')
+ }
+ g.globalAlpha=1;
+ const age=ms-wish;
+ if(age<2300){
+  meteor(age,172,3,92);meteor(age-220,125,0,60);meteor(age-350,202,5,67);
+  if(age<1550){g.globalAlpha=Math.min(1,(1550-age)/440);heart(282,98-age*.011,'#ff648f');g.globalAlpha=1}
+ }
+}
+function again(){
+ if(paused||!seen||document.hidden)return;
+ const now=performance.now();
+ elapsed+=last?Math.min(150,now-last):0;last=now;paint(elapsed);
+ timer=setTimeout(again,75)
+}
+function update(){
+ clearTimeout(timer);last=0;paint(elapsed);
+ pause.dataset.paused=String(paused);
+ pause.title=(paused?'Play':'Pause')+' animation';
+ pause.setAttribute('aria-label',(paused?'Play':'Pause')+' rooftop animation');
+ again()
+}
+frames.forEach(img=>img.addEventListener('load',()=>paint(elapsed)));
+if('IntersectionObserver' in window)new IntersectionObserver(e=>{seen=e[0].isIntersecting;update()}).observe(board);
+document.addEventListener('visibilitychange',update);
+reduced.addEventListener('change',()=>{paused=reduced.matches;update()});
+pause.onclick=()=>{paused=!paused;update()};
+board.addEventListener('click',()=>{if(!paused)wish=elapsed});
+update();
+
+})();
+</script></body></html>
