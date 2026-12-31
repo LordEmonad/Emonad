@@ -2,6 +2,18 @@
 
 > Emonad is a purple-haired character and the community behind the $EMO memecoin on Monad. The Emonad Foundation publishes games, art and creator tools. The Emoverse is a game world with separate Windows and Roblox editions.
 
+## Official references
+
+- [About](https://emonad.lol/about/): Emonad is the purple-haired kid behind $EMO, a memecoin on Monad. He skates, keeps a cat and stars in games you can play without a wallet.
+- [Ecosystem](https://emonad.lol/ecosystem/): Find the games, pets, art and software from the Emonad community and Foundation. Each listing tells you what you need to get started.
+- [Tokenomics](https://emonad.lol/tokenomics/): $EMO is the Emonad memecoin on Monad. Check the contract and supply, see how much EMO sits in the main pool and follow Emogotchi burns.
+- [Stats](https://emonad.lol/stats/): Emogotchi records pet care, mints and item claims on Monad. Explore 30 complete days of activity across six pet collections.
+- [Transparency](https://emonad.lol/transparency/): See who publishes Emonad projects, which services they rely on and what you can verify about the contracts and money flows.
+
+- [Bloodline film studio](https://github.com/LordEmonad/bloodline): The Emonad Foundation’s open-source film editor for Apple silicon Macs. Build the alpha from source to animate shots and edit footage locally. [Screenshots and stills](https://foundation.emonad.lol/#bloodline).
+- Official Monad contract for $EMO: 0x81A224F8A62f52BdE942dBF23A56df77A10b7777. Confirm the chain and full address on [Monadscan](https://monadscan.com/token/0x81A224F8A62f52BdE942dBF23A56df77A10b7777).
+- [Dated Emogotchi activity CSV](https://emonad.lol/reference/activity.csv) for the 30 UTC days through 29 December 2026.
+
 ## Start here
 
 - [Emonad](https://emonad.lol/) is the official home of $EMO and the community.

@@ -30,4 +30,9 @@
   <url><loc>https://emonad.lol/games/sad-beans/</loc></url>
   <url><loc>https://emonad.lol/games/the-emoverse/</loc><image:image><image:loc>https://emonad.lol/games/art/the-emoverse.jpg</image:loc></image:image></url>
   <url><loc>https://emonad.lol/games/emoverse-roblox/</loc><image:image><image:loc>https://emonad.lol/games/art/emoverse-roblox.webp</image:loc></image:image></url>
+  <url><loc>https://emonad.lol/about/</loc><lastmod>2026-12-30</lastmod><image:image><image:loc>https://emonad.lol/reference/about-og.jpg</image:loc></image:image></url>
+  <url><loc>https://emonad.lol/ecosystem/</loc><lastmod>2026-12-30</lastmod><image:image><image:loc>https://emonad.lol/reference/ecosystem-og.jpg</image:loc></image:image></url>
+  <url><loc>https://emonad.lol/tokenomics/</loc><lastmod>2026-12-30</lastmod><image:image><image:loc>https://emonad.lol/reference/tokenomics-og.jpg</image:loc></image:image></url>
+  <url><loc>https://emonad.lol/stats/</loc><lastmod>2026-12-30</lastmod><image:image><image:loc>https://emonad.lol/reference/stats-og.jpg</image:loc></image:image></url>
+  <url><loc>https://emonad.lol/transparency/</loc><lastmod>2026-12-30</lastmod><image:image><image:loc>https://emonad.lol/reference/transparency-og.jpg</image:loc></image:image></url>
 </urlset>
